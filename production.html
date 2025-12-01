@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManagerTec - Accueil & Objectifs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #1e3a8a;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: white;
+        }
+
+        .logo img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        nav a.active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* LAYOUT GÉNÉRAL */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        .breadcrumb {
+            background: white;
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            color: #64748b;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .breadcrumb strong {
+            color: #1e3a8a;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+            color: white;
+            padding: 1.6rem 1.4rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header h1 {
+            font-size: 1.7rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .page-header p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .section-title {
+            color: #1e3a8a;
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title small {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: normal;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* CARTES GÉNÉRIQUES */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            color: #1e3a8a;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 0.7rem;
+            padding: 0.35rem 0.8rem;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background: #172554;
+            transform: translateY(-1px);
+        }
+
+        /* KPI */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.9rem;
+            margin: 0.8rem 0 1.2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 0.9rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .kpi-card h4 {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .kpi-trend {
+            font-size: 0.75rem;
+        }
+
+        .kpi-trend.positive { color: #059669; }
+        .kpi-trend.negative { color: #dc2626; }
+
+        /* TABLES SIMPLES */
+        .simple-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.7rem;
+            font-size: 0.85rem;
+        }
+
+        .simple-table th,
+        .simple-table td {
+            padding: 0.5rem 0.4rem;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .simple-table th {
+            background: #f3f4f6;
+            color: #1e3a8a;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.75rem;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .badge-critique {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .badge-majeure {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-mineure {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-bon {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .badge-moyen {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-critique-perf {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .subtext {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* GRAPHIQUES */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .chart-card h4 {
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 220px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION GLOBALE -->
+    <nav>
+        <div class="logo">
+            <!-- Petit logo simple -->
+            <img src="img/managertec.png" alt="ManagerTec Logo">
+            <span class="logo-text">ManagerTec</span>
+        </div>
+        <ul>
+             <li><a href="accueil.html">Accueil global </a></li>
+            <li><a href="javascript:history.back()">Retour</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- FIL D’ARIANE -->
+        <div class="breadcrumb" id="breadcrumb">
+            Accueil / <strong>Dashboard global</strong>
+        </div>
+
+        <!-- EN-TÊTE PAGE -->
+        <div class="page-header" id="page-header">
+            <h1> ManagerTec - Accueil</h1>
+            <p>Vue globale de la production et accès rapide à tous les objectifs (Qualité, Performance, Sécurité, Coûts, RH…)</p>
+        </div>
+
+        <!-- ========== SECTION ACCUEIL ========== -->
+        <section id="accueil" class="page-section active">
+            <h2 class="section-title"> Accueil <small>vue synthétique</small></h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Taux de conformité</h4>
+                    <div class="kpi-value">97.2%</div>
+                    <div class="kpi-trend positive">↑ +0.5% ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>TRS Global</h4>
+                    <div class="kpi-value">87.3%</div>
+                    <div class="kpi-trend positive">↑ +2.1% ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>NC actives</h4>
+                    <div class="kpi-value">12</div>
+                    <div class="kpi-trend positive">↓ -5 vs semaine dernière</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Temps d'arrêt hebdo</h4>
+                    <div class="kpi-value">4.2 h</div>
+                    <div class="kpi-trend negative">↑ +0.3h cette semaine</div>
+                </div>
+            </div>
+
+            <h2 class="section-title"> Objectifs principaux</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3> Contrôle Qualité</h3>
+                    <p>Suivi des non-conformités, CAPA, réclamations clients et coûts de non-qualité.</p>
+                    <button class="btn" onclick="showSection('qualite')">Voir l'objectif</button>
+                </div>
+                <div class="card">
+                    <h3> Performance & Flux</h3>
+                    <p>TRS / OEE, goulots d’étranglement, chargement des lignes et temps d’arrêt.</p>
+                    <button class="btn" onclick="showSection('performance')">Voir l'objectif</button>
+                </div>
+                <div class="card">
+                    <h3> Sécurité</h3>
+                    <p>Prévention des accidents, formation sécurité et culture HSE.</p>
+                    <button class="btn" onclick="showSection('securite')">Voir l'objectif</button>
+                </div>
+                <div class="card">
+                    <h3> Coûts</h3>
+                    <p>Maîtrise des coûts de production, rebuts, consommations et productivité.</p>
+                    <button class="btn" onclick="showSection('couts')">Voir l'objectif</button>
+                </div>
+                <div class="card">
+                    <h3> Ressources Humaines</h3>
+                    <p>Polyvalence, taux d’absentéisme, turnover et compétences.</p>
+                    <button class="btn" onclick="showSection('rh')">Voir l'objectif</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION OBJECTIF CONTRÔLE QUALITÉ ========== -->
+        <section id="qualite" class="page-section">
+            <h2 class="section-title"> Objectif Contrôle Qualité</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Taux de conformité</h4>
+                    <div class="kpi-value">97.2%</div>
+                    <div class="kpi-trend positive">↑ +0.5% ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>NC actives</h4>
+                    <div class="kpi-value">12</div>
+                    <div class="kpi-trend positive">↓ -5 vs semaine dernière</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>CAPA en cours</h4>
+                    <div class="kpi-value">5</div>
+                    <div class="kpi-trend">3 correctives • 2 préventives</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Coût de non-qualité</h4>
+                    <div class="kpi-value">128K DA</div>
+                    <div class="kpi-trend positive">↓ -15% ce mois</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"> Non-conformités actives</h3>
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Réf</th>
+                        <th>Produit</th>
+                        <th>Lot</th>
+                        <th>Ligne</th>
+                        <th>Gravité</th>
+                        <th>Résumé défaut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>NC-2025-047</td>
+                        <td>Pièce Moteur A450</td>
+                        <td>LOT-2025-1145</td>
+                        <td>2</td>
+                        <td><span class="badge badge-critique">Critique</span></td>
+                        <td>Dimensions hors tolérances (Ø 45.2mm).</td>
+                    </tr>
+                    <tr>
+                        <td>NC-2025-046</td>
+                        <td>Carter Transmission</td>
+                        <td>LOT-2025-1142</td>
+                        <td>1</td>
+                        <td><span class="badge badge-majeure">Majeure</span></td>
+                        <td>Bavures sur arêtes, retouche possible.</td>
+                    </tr>
+                    <tr>
+                        <td>NC-2025-045</td>
+                        <td>Boîtier Électrique</td>
+                        <td>LOT-2025-1138</td>
+                        <td>3</td>
+                        <td><span class="badge badge-mineure">Mineure</span></td>
+                        <td>Étiquetage incomplet (batch manquant).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="section-title"> CAPA principales</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>CAPA-2025-010 (Corrective)</h3>
+                    <p><strong>NC liée :</strong> NC-2025-044<br>
+                    <strong>Cause :</strong> Réglage pistolet peinture<br>
+                    <strong>Action :</strong> Formation opérateurs + nouveau protocole<br>
+                    <span class="subtext">Responsable : Sofiane A. • Échéance : 10/12/2025</span></p>
+                </div>
+                <div class="card">
+                    <h3>CAPA-2025-012 (Corrective)</h3>
+                    <p><strong>NC liée :</strong> NC-2025-047<br>
+                    <strong>Cause :</strong> Usure outil de coupe CNC-450<br>
+                    <strong>Action :</strong> Remplacement outil + calibration<br>
+                    <span class="subtext">Responsable : Ahmed K. • Avancement : 65%</span></p>
+                </div>
+                <div class="card">
+                    <h3>CAPA-2025-011 (Préventive)</h3>
+                    <p><strong>Objectif :</strong> Réduire bavures découpe<br>
+                    <strong>Cause :</strong> Pression presse mal calibrée<br>
+                    <strong>Action :</strong> Révision procédure de réglage<br>
+                    <span class="subtext">Responsable : Karim M. • Avancement : 40%</span></p>
+                </div>
+            </div>
+
+            <h3 class="section-title"> Graphiques Qualité</h3>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h4>Répartition des NC par gravité</h4>
+                    <div class="chart-wrapper">
+                        <canvas id="chartNcGravite"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h4>Taux de conformité (6 derniers mois)</h4>
+                    <div class="chart-wrapper">
+                        <canvas id="chartConformite"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION OBJECTIF PERFORMANCE & FLUX ========== -->
+        <section id="performance" class="page-section">
+            <h2 class="section-title"> Objectif Performance & Flux</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>TRS Global</h4>
+                    <div class="kpi-value">87.3%</div>
+                    <div class="kpi-trend positive">↑ +2.1% ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>OEE</h4>
+                    <div class="kpi-value">82.1%</div>
+                    <div class="kpi-trend positive">↑ +1.8% ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Temps d’arrêt</h4>
+                    <div class="kpi-value">4.2 h</div>
+                    <div class="kpi-trend negative">↑ +0.3h semaine</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Rendement moyen</h4>
+                    <div class="kpi-value">94.8%</div>
+                    <div class="kpi-trend positive">↑ +0.5% ce mois</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"> Décomposition TRS</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Disponibilité</h3>
+                    <p><strong>92.5%</strong><br>
+                    Temps de fonctionnement réel / théorique.<br>
+                    <span class="subtext">Objectif 90% – Atteint </span></p>
+                </div>
+                <div class="card">
+                    <h3>Performance</h3>
+                    <p><strong>94.8%</strong><br>
+                    Cadence réelle / cadence théorique.<br>
+                    <span class="subtext">Objectif 92% – Dépassé </span></p>
+                </div>
+                <div class="card">
+                    <h3>Qualité</h3>
+                    <p><strong>99.6%</strong><br>
+                    Pièces bonnes / pièces produites.<br>
+                    <span class="subtext">Objectif 97% – Excellent ⭐</span></p>
+                </div>
+            </div>
+
+            <h3 class="section-title"> Goulots d’étranglement</h3>
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Ligne / Station</th>
+                        <th>Charge</th>
+                        <th>Temps d’attente</th>
+                        <th>Impact</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ligne 2 – Pressage</td>
+                        <td>120%</td>
+                        <td>45 min</td>
+                        <td>-15% production</td>
+                        <td><span class="badge badge-critique-perf">Goulot critique</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ligne 3 – Contrôle final</td>
+                        <td>105%</td>
+                        <td>18 min</td>
+                        <td>-8% flux</td>
+                        <td><span class="badge badge-moyen">Goulot modéré</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ligne 1 – Usinage</td>
+                        <td>65%</td>
+                        <td>&lt; 5 min</td>
+                        <td>Capacité disponible</td>
+                        <td><span class="badge badge-bon">Flux optimal</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="section-title"> Temps d’arrêt (répartition)</h3>
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Cause</th>
+                        <th>Durée</th>
+                        <th>% du total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Maintenance préventive</td>
+                        <td>1.8 h</td>
+                        <td>43%</td>
+                    </tr>
+                    <tr>
+                        <td>Changement de série</td>
+                        <td>1.1 h</td>
+                        <td>26%</td>
+                    </tr>
+                    <tr>
+                        <td>Pannes machines</td>
+                        <td>0.8 h</td>
+                        <td>19%</td>
+                    </tr>
+                    <tr>
+                        <td>Attente matière</td>
+                        <td>0.3 h</td>
+                        <td>7%</td>
+                    </tr>
+                    <tr>
+                        <td>Problèmes qualité</td>
+                        <td>0.2 h</td>
+                        <td>5%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="section-title"> Graphiques Performance</h3>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h4>TRS global (6 derniers mois)</h4>
+                    <div class="chart-wrapper">
+                        <canvas id="chartTrs"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h4>Répartition des temps d’arrêt</h4>
+                    <div class="chart-wrapper">
+                        <canvas id="chartDowntime"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION OBJECTIF SÉCURITÉ ========== -->
+        <section id="securite" class="page-section">
+            <h2 class="section-title"> Objectif Sécurité</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Accidents avec arrêt</h4>
+                    <div class="kpi-value">0</div>
+                    <div class="kpi-trend positive">Objectif : Zéro</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Presque-accidents déclarés</h4>
+                    <div class="kpi-value">5</div>
+                    <div class="kpi-trend positive">↑ Culture de remontée</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Taux formation sécurité</h4>
+                    <div class="kpi-value">92%</div>
+                    <div class="kpi-trend positive">↑ +7 pts vs N-1</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Audit HSE</h4>
+                    <div class="kpi-value">8/10</div>
+                    <div class="kpi-trend">Progrès en cours</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"> Actions Sécurité</h3>
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Type</th>
+                        <th>Responsable</th>
+                        <th>Échéance</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Campagne port EPI</td>
+                        <td>Sensibilisation</td>
+                        <td>HSE</td>
+                        <td>15/12/2025</td>
+                        <td><span class="badge badge-bon">En cours</span></td>
+                    </tr>
+                    <tr>
+                        <td>Audit poste presse ligne 2</td>
+                        <td>Audit ciblé</td>
+                        <td>HSE / Prod</td>
+                        <td>30/11/2025</td>
+                        <td><span class="badge badge-moyen">Planifié</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ========== SECTION OBJECTIF COÛTS ========== -->
+        <section id="couts" class="page-section">
+            <h2 class="section-title"> Objectif Coûts</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Coût unitaire moyen</h4>
+                    <div class="kpi-value">-3.2%</div>
+                    <div class="kpi-trend positive">vs année précédente</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Coût de non-qualité</h4>
+                    <div class="kpi-value">128K DA</div>
+                    <div class="kpi-trend positive">↓ -15% ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Consommation matière</h4>
+                    <div class="kpi-value">-4.1%</div>
+                    <div class="kpi-trend positive">Optimisation réglages</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Heures supplémentaires</h4>
+                    <div class="kpi-value">+1.1%</div>
+                    <div class="kpi-trend negative">À surveiller</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"> Leviers de réduction des coûts</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Réduction rebuts</h3>
+                    <p>Objectif : -20% rebuts sur pièces A450.<br>
+                    Actions : amélioration réglages, contrôle processus, formation opérateurs.</p>
+                </div>
+                <div class="card">
+                    <h3>Optimisation TRS</h3>
+                    <p>Objectif : +3 pts TRS global.<br>
+                    Actions : réduction temps d’arrêt, équilibrage charge des lignes.</p>
+                </div>
+                <div class="card">
+                    <h3>Standardisation MP</h3>
+                    <p>Objectif : -5% coût matière.<br>
+                    Actions : négociation fournisseurs, standardisation références.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION OBJECTIF RESSOURCES HUMAINES ========== -->
+        <section id="rh" class="page-section">
+            <h2 class="section-title">👥 Objectif Ressources Humaines</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Taux d’absentéisme</h4>
+                    <div class="kpi-value">3.1%</div>
+                    <div class="kpi-trend positive">Stable</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Polyvalence moyenne</h4>
+                    <div class="kpi-value">2.4</div>
+                    <div class="kpi-trend positive">Postes / opérateur</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Turnover annuel</h4>
+                    <div class="kpi-value">5.8%</div>
+                    <div class="kpi-trend positive">Dans la cible</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Heures de formation</h4>
+                    <div class="kpi-value">18 h</div>
+                    <div class="kpi-trend positive">/ opérateur / an</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"> Plan d’actions RH</h3>
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Axe</th>
+                        <th>Public cible</th>
+                        <th>Échéance</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Formation TRS & pertes</td>
+                        <td>Compétences</td>
+                        <td>Chefs d’équipe</td>
+                        <td>15/01/2026</td>
+                        <td><span class="badge badge-moyen">Planifiée</span></td>
+                    </tr>
+                    <tr>
+                        <td>Polyvalence Ligne 2 / Ligne 3</td>
+                        <td>Polyvalence</td>
+                        <td>Opérateurs pressage</td>
+                        <td>28/02/2026</td>
+                        <td><span class="badge badge-bon">En cours</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <script>
+        function showSection(id) {
+            // cacher toutes les sections
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // enlever active sur nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // afficher la bonne section
+            document.getElementById(id).classList.add('active');
+
+            const breadcrumbMap = {
+                'accueil': 'Accueil / <strong>Dashboard global</strong>',
+                'qualite': 'Accueil / <strong>Objectif contrôle qualité</strong>',
+                'performance': 'Accueil / <strong>Objectif performance & flux</strong>',
+                'securite': 'Accueil / <strong>Objectif sécurité</strong>',
+                'couts': 'Accueil / <strong>Objectif coûts</strong>',
+                'rh': 'Accueil / <strong>Objectif ressources humaines</strong>'
+            };
+
+            const headerMap = {
+                'accueil': {
+                    title: ' ManagerTec - Accueil',
+                    text: 'Vue globale de la production et accès à tous les objectifs.'
+                },
+                'qualite': {
+                    title: ' Objectif Contrôle Qualité',
+                    text: 'Suivi des non-conformités, actions correctives et coût de non-qualité.'
+                },
+                'performance': {
+                    title: ' Objectif Performance & Flux',
+                    text: 'Analyse TRS / OEE, goulots d’étranglement et performance des lignes.'
+                },
+                'securite': {
+                    title: ' Objectif Sécurité',
+                    text: 'Prévention des accidents, amélioration des conditions de travail et culture sécurité.'
+                },
+                'couts': {
+                    title: ' Objectif Coûts',
+                    text: 'Maîtrise et réduction des coûts de production via TRS, rebuts et consommations.'
+                },
+                'rh': {
+                    title: ' Objectif Ressources Humaines',
+                    text: 'Développement des compétences, polyvalence et stabilité du personnel.'
+                }
+            };
+
+            // mettre à jour breadcrumb
+            document.getElementById('breadcrumb').innerHTML = breadcrumbMap[id];
+
+            // mettre à jour en-tête
+            const header = headerMap[id];
+            const headerEl = document.getElementById('page-header');
+            headerEl.innerHTML = `
+                <h1>${header.title}</h1>
+                <p>${header.text}</p>
+            `;
+
+            // activer lien nav correspondant
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(l => {
+                if (l.getAttribute('onclick').includes(id)) {
+                    l.classList.add('active');
+                }
+            });
+        }
+
+        // Initialisation des graphiques
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctxNcGravite = document.getElementById('chartNcGravite');
+            if (ctxNcGravite) {
+                new Chart(ctxNcGravite, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Critiques', 'Majeures', 'Mineures'],
+                        datasets: [{
+                            data: [3, 4, 5],
+                            backgroundColor: [
+                                'rgba(220, 38, 38, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(59, 130, 246, 0.8)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+
+            const ctxConformite = document.getElementById('chartConformite');
+            if (ctxConformite) {
+                new Chart(ctxConformite, {
+                    type: 'line',
+                    data: {
+                        labels: ['Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
+                        datasets: [{
+                            label: 'Taux de conformité (%)',
+                            data: [96.5, 96.8, 97.0, 96.7, 96.7, 97.2],
+                            borderColor: 'rgb(34, 197, 94)',
+                            backgroundColor: 'rgba(34, 197, 94, 0.15)',
+                            tension: 0.3,
+                            fill: true,
+                            borderWidth: 2,
+                            pointRadius: 3
+                        }, {
+                            label: 'Objectif',
+                            data: [97, 97, 97, 97, 97, 97],
+                            borderColor: 'rgb(220, 38, 38)',
+                            borderDash: [5, 5],
+                            borderWidth: 1,
+                            fill: false,
+                            pointRadius: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                min: 95,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) { return value + '%'; }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxTrs = document.getElementById('chartTrs');
+            if (ctxTrs) {
+                new Chart(ctxTrs, {
+                    type: 'line',
+                    data: {
+                        labels: ['Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
+                        datasets: [{
+                            label: 'TRS Global (%)',
+                            data: [84.2, 84.8, 85.5, 86.1, 86.7, 87.3],
+                            borderColor: 'rgb(59, 130, 246)',
+                            backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                            tension: 0.3,
+                            fill: true,
+                            borderWidth: 2,
+                            pointRadius: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                min: 80,
+                                max: 90,
+                                ticks: {
+                                    callback: function(value) { return value + '%'; }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxDowntime = document.getElementById('chartDowntime');
+            if (ctxDowntime) {
+                new Chart(ctxDowntime, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Maintenance', 'Changement série', 'Pannes', 'Attente matière', 'Qualité'],
+                        datasets: [{
+                            data: [43, 26, 19, 7, 5],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(220, 38, 38, 0.8)',
+                                'rgba(100, 116, 139, 0.8)',
+                                'rgba(168, 85, 247, 0.8)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

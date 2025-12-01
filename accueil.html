@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManagerTec - Plateforme Managériale d'Aide à la Décision</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1e3a8a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .home-page {
+            min-height: 100vh;
+        }
+
+        .hero-banner {
+            height: 250px;
+            background: linear-gradient(rgba(30, 58, 138, 0.6), rgba(30, 58, 138, 0.6)),
+                        url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .services-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .services-section h2 {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .department-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .department-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            border-color: #1e3a8a;
+        }
+
+        .department-card-content {
+            padding: 2rem;
+        }
+
+        .department-card h3 {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .department-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .department-icon {
+            width: 100%;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+
+        .department-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Dashboard Styles */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .metric-card h3 {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-trend {
+            font-size: 0.85rem;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .metric-trend.negative {
+            color: #dc2626;
+        }
+
+        .metric-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .metric-line:last-child {
+            border-bottom: none;
+        }
+
+        .metric-line-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .metric-line-value {
+            color: #1e3a8a;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-green { color: #059669; }
+        .status-orange { color: #f59e0b; }
+        .status-red { color: #dc2626; }
+
+        .detail-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .detail-popup.active {
+            display: block;
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .popup-overlay.active {
+            display: block;
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .popup-header h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .close-btn:hover {
+            color: #1e3a8a;
+        }
+
+        .popup-content {
+            color: #475569;
+        }
+
+        .popup-item {
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .popup-item strong {
+            color: #1e3a8a;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            margin-bottom: 0.5rem;
+            z-index: 100;
+        }
+
+        .metric-card:hover .tooltip {
+            opacity: 1;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #1e293b;
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mini-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.25rem;
+            margin-top: 1rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .calendar-day.green { background: #d1fae5; color: #059669; }
+        .calendar-day.orange { background: #fed7aa; color: #ea580c; }
+        .calendar-day.red { background: #fecaca; color: #dc2626; }
+
+        /* Charts Section */
+        .charts-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-card h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        @media (max-width: 768px) {
+            .services-grid, .cards-grid, .service-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-banner h1 {
+                font-size: 1.8rem;
+                padding: 0 1rem;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   <!-- Page d'Accueil -->
+    <div class="page active" id="homePage">
+        <nav>
+            <div class="logo">
+                <img src="img/managertec.png" alt="ManagerTec Logo">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+                <li><a href="#" onclick="showPage('homePage')">Accueil</a></li>
+                <li><a href="#" onclick="showPage('dashboardPage')">Tableau de bord global</a></li>
+                <li><a href="#" onclick="logout()">Déconnexion</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-banner">
+            <h1>Plateforme Managériale d'Aide à la Décision</h1>
+        </div>
+
+        <section class="services-section">
+            <h2>Accédez à vos services</h2>
+            <div class="services-grid">
+              <div class="department-card" onclick="window.location.href='achat.html'">
+                    <div class="department-icon">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop" alt="Achats">
+                    </div>
+                    <div class="department-card-content">
+                        <h3> Achats</h3>
+                    </div>
+                </div>
+
+                <div class="department-card" onclick="window.location.href='production.html'">
+                    <div class="department-icon">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop" alt="Production">
+                    </div>
+                    <div class="department-card-content">
+                        <h3> Production</h3>
+                
+                    </div>
+                </div>
+
+               <div class="department-card" onclick="window.location.href='finance.html'">
+    <div class="department-icon">
+        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&h=400&fit=crop" alt="Finance">
+    </div>
+    <div class="department-card-content">
+        <h3> Finance / DAF</h3>
+    </div>
+</div>
+
+                 <div class="department-card" onclick="window.location.href='rh.html'">
+                    <div class="department-icon">
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=400&fit=crop" alt="Ressources Humaines">
+                    </div>
+                    <div class="department-card-content">
+                        <h3> Ressources Humaines</h3>
+                    </div>
+                </div>
+
+                <div class="department-card" onclick="window.location.href='commerce_marketing.html'">
+                    <div class="department-icon">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Commerce et Marketing">
+                    </div>
+                    <div class="department-card-content">
+                        <h3> Commerce & Marketing</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page Tableau de Bord Global -->
+    <div class="page" id="dashboardPage">
+        <nav>
+            <div class="logo">
+                <img src="img/managertec.png" alt="ManagerTec Logo">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+                <li><a href="#" onclick="showPage('homePage')">Accueil</a></li>
+                <li><a href="#" onclick="showPage('dashboardPage')">Tableau de bord global</a></li>
+                <li><a href="#" onclick="logout()">Déconnexion</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h1> Tableau de Bord Global</h1>
+                <p style="color: #64748b;">Vue d'ensemble de la performance de l'entreprise</p>
+            </div>
+
+            <!-- Cartes Globales -->
+            <div class="cards-grid">
+                <div class="metric-card" onclick="openPopup('popup-performance')">
+                    <h3>Performance Globale <span class="ai-badge">IA</span></h3>
+                    <div class="metric-value">87%</div>
+                    <div class="metric-trend">↑ +5% ce mois</div>
+                    <div class="tooltip">Cliquez pour voir le détail par service</div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Économies Réalisées</h3>
+                    <div class="metric-value">24.5M DA</div>
+                    <div class="metric-trend">↑ +12% ce mois</div>
+                    <div class="tooltip">Économies totales sur la période</div>
+                </div>
+
+                <div class="metric-card" onclick="openPopup('popup-alertes')">
+                    <h3>Alertes IA Actives <span class="ai-badge">IA</span></h3>
+                    <div class="metric-value">7</div>
+                    <div class="metric-trend negative">3 critiques</div>
+                    <div class="tooltip">Cliquez pour voir les alertes en détail</div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Satisfaction Client</h3>
+                    <div class="metric-value">92%</div>
+                    <div class="metric-trend">↑ +3% ce mois</div>
+                    <div class="tooltip">Taux de satisfaction moyen</div>
+                </div>
+            </div>
+
+            <h2 style="color: #1e3a8a; margin: 2rem 0 1rem 0;">Services de l'Entreprise</h2>
+
+            <!-- Cartes Services -->
+            <div class="service-cards">
+                <div class="metric-card">
+                    <h3> Achats</h3>
+                    <div class="metric-line">
+                        <span class="metric-line-label">Fournisseurs</span>
+                        <span class="metric-line-value">45</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-stock'); event.stopPropagation();" style="cursor: pointer; background: #f8fafc; padding: 0.75rem; margin: 0.5rem -0.5rem; border-radius: 6px;">
+                        <span class="metric-line-label">Stock optimal</span>
+                        <span class="metric-line-value status-green">94%</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-stock-prev'); event.stopPropagation();" style="cursor: pointer;">
+                        <span class="metric-line-label">Stock prévisionnel</span>
+                        <span class="metric-line-value">+15% / 30j</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-economies'); event.stopPropagation();" style="cursor: pointer;">
+                        <span class="metric-line-label">Économies mois</span>
+                        <span class="metric-line-value">3.5M DA</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3> Production</h3>
+                    <div class="metric-line">
+                        <span class="metric-line-label">Production vs Objectif</span>
+                        <span class="metric-line-value status-green">92%</span>
+                    </div>
+                    <div class="metric-line">
+                        <span class="metric-line-label">Niveau de production / capacité</span>
+                        <span class="metric-line-value">89%</span>
+                    </div>
+                    <div class="metric-line">
+                        <span class="metric-line-label">Taux de qualité / conformité</span>
+                        <span class="metric-line-value status-green">97%</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-maintenance'); event.stopPropagation();" style="cursor: pointer; background: #f8fafc; padding: 0.75rem; margin: 0.5rem -0.5rem; border-radius: 6px;">
+                        <span class="metric-line-label">Maintenance préventive</span>
+                        <span class="metric-line-value status-green">Planifiée</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3> Finance / DAF</h3>
+                    <div class="metric-line" onclick="openPopup('popup-tresorerie'); event.stopPropagation();" style="cursor: pointer; background: #f8fafc; padding: 0.75rem; margin: 0.5rem -0.5rem; border-radius: 6px;">
+                        <span class="metric-line-label">Trésorerie actuelle</span>
+                        <span class="metric-line-value">120M DA</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-tresorerie-prev'); event.stopPropagation();" style="cursor: pointer;">
+                        <span class="metric-line-label">Trésorerie prévisionnelle</span>
+                        <span class="metric-line-value">135M DA / 30j</span>
+                    </div>
+                    <div class="metric-line">
+                        <span class="metric-line-label">Rentabilité</span>
+                        <span class="metric-line-value status-green">15.3%</span>
+                    </div>
+                    <div class="metric-line">
+                        <span class="metric-line-label">Ratio de liquidité</span>
+                        <span class="metric-line-value">1.8</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3> Ressources Humaines</h3>
+                    <div class="metric-line" onclick="openPopup('popup-effectif'); event.stopPropagation();" style="cursor: pointer; background: #f8fafc; padding: 0.75rem; margin: 0.5rem -0.5rem; border-radius: 6px;">
+                        <span class="metric-line-label">Effectif</span>
+                        <span class="metric-line-value">287</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-turnover'); event.stopPropagation();" style="cursor: pointer;">
+                        <span class="metric-line-label">Turnover</span>
+                        <span class="metric-line-value status-orange">8.2%</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-absenteisme'); event.stopPropagation();" style="cursor: pointer;">
+                        <span class="metric-line-label">Absentéisme</span>
+                        <span class="metric-line-value">4.8%</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3> Commerce & Marketing</h3>
+                    <div class="metric-line" onclick="openPopup('popup-ca'); event.stopPropagation();" style="cursor: pointer; background: #f8fafc; padding: 0.75rem; margin: 0.5rem -0.5rem; border-radius: 6px;">
+                        <span class="metric-line-label">CA mensuel</span>
+                        <span class="metric-line-value">280M DA</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-conversion'); event.stopPropagation();" style="cursor: pointer;">
+                        <span class="metric-line-label">Taux de conversion</span>
+                        <span class="metric-line-value">12.5%</span>
+                    </div>
+                    <div class="metric-line" onclick="openPopup('popup-clients'); event.stopPropagation();" style="cursor: pointer;">
+                        <span class="metric-line-label">Total clients</span>
+                        <span class="metric-line-value">842</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <h2 style="color: #1e3a8a; margin-bottom: 1rem;"> Analyses Visuelles</h2>
+                <p style="color: #64748b; margin-bottom: 2rem;">Graphiques de synthèse des indicateurs clés</p>
+                
+                <div class="charts-grid">
+                    <!-- Performance par Service -->
+                    <div class="chart-card">
+                        <h3> Performance par Service</h3>
+                        <div class="chart-container">
+                            <canvas id="chartPerformance"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Évolution Stock -->
+                    <div class="chart-card">
+                        <h3> Évolution du Stock Prévisionnel</h3>
+                        <div class="chart-container">
+                            <canvas id="chartStock"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Trésorerie -->
+                    <div class="chart-card">
+                        <h3> Évolution de la Trésorerie</h3>
+                        <div class="chart-container">
+                            <canvas id="chartTresorerie"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Répartition Effectif -->
+                    <div class="chart-card">
+                        <h3> Répartition de l'Effectif</h3>
+                        <div class="chart-container">
+                            <canvas id="chartEffectif"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chiffre d'Affaires -->
+                    <div class="chart-card">
+                        <h3> Progression du Chiffre d'Affaires</h3>
+                        <div class="chart-container">
+                            <canvas id="chartCA"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Alertes par Criticité -->
+                    <div class="chart-card">
+                        <h3> Alertes par Niveau de Criticité</h3>
+                        <div class="chart-container">
+                            <canvas id="chartAlertes"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Taux de Conversion -->
+                    <div class="chart-card">
+                        <h3>Taux de Conversion par Canal</h3>
+                        <div class="chart-container">
+                            <canvas id="chartConversion"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Économies Réalisées -->
+                    <div class="chart-card">
+                        <h3> Sources d'Économies</h3>
+                        <div class="chart-container">
+                            <canvas id="chartEconomies"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="popup-overlay" id="overlay" onclick="closeAllPopups()"></div>
+
+    <!-- Popups -->
+    <div class="detail-popup" id="popup-performance">
+        <div class="popup-header">
+            <h3> Performance Globale par Service</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Achats</strong>
+                <p>Performance : 89% • Objectifs atteints : 4/5</p>
+            </div>
+            <div class="popup-item">
+                <strong>Production</strong>
+                <p>Performance : 92% • Efficacité opérationnelle excellente</p>
+            </div>
+            <div class="popup-item">
+                <strong>Finance</strong>
+                <p>Performance : 85% • Trésorerie stable</p>
+            </div>
+            <div class="popup-item">
+                <strong>Ressources Humaines</strong>
+                <p>Performance : 82% • Turnover à surveiller</p>
+            </div>
+            <div class="popup-item">
+                <strong>Commerce & Marketing</strong>
+                <p>Performance : 87% • Croissance du CA</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-alertes">
+        <div class="popup-header">
+            <h3> Alertes IA Actives</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item" style="border-left: 4px solid #dc2626;">
+                <strong> CRITIQUE - Risque rupture stock</strong>
+                <p>Matière A dans 8 jours</p>
+                <small style="color: #059669;"> Recommandation : Commande urgente de 500 unités</small>
+            </div>
+            <div class="popup-item" style="border-left: 4px solid #dc2626;">
+                <strong> CRITIQUE - Trésorerie tendue</strong>
+                <p>Prévision dans 45 jours</p>
+                <small style="color: #059669;"> Recommandation : Renégocier dette court terme</small>
+            </div>
+            <div class="popup-item" style="border-left: 4px solid #dc2626;">
+                <strong> CRITIQUE - Risque de panne</strong>
+                <p>Machine ligne 3 - probabilité élevée</p>
+                <small style="color: #059669;"> Recommandation : Maintenance préventive immédiate</small>
+            </div>
+            <div class="popup-item" style="border-left: 4px solid #f59e0b;">
+                <strong> MOYEN - Turnover élevé</strong>
+                <p>Service Production : 12% sur 6 mois</p>
+                <small style="color: #059669;"> Recommandation : Enquête satisfaction employés</small>
+            </div>
+            <div class="popup-item" style="border-left: 4px solid #f59e0b;">
+                <strong> MOYEN - Retard fournisseur</strong>
+                <p>Fournisseur B : 3 retards ce mois</p>
+                <small style="color: #059669;"> Recommandation : Diversifier les sources</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-stock">
+        <div class="popup-header">
+            <h3> Détail du Stock Optimal</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong style="color: #059669;">Matière A - Métaux</strong>
+                <p>Niveau : 80% • Zone confortable ✓</p>
+            </div>
+            <div class="popup-item">
+                <strong style="color: #059669;">Matière B - Plastiques</strong>
+                <p>Niveau : 65% • Zone confortable ✓</p>
+            </div>
+            <div class="popup-item">
+                <strong style="color: #dc2626;">Matière C - Composants électroniques</strong>
+                <p>Niveau : 30% • Zone critique ! Réapprovisionnement urgent</p>
+            </div>
+            <div class="popup-item">
+                <strong style="color: #f59e0b;">Matière D - Emballages</strong>
+                <p>Niveau : 50% • Zone de vigilance</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-stock-prev">
+        <div class="popup-header">
+            <h3> Prévision de Stock</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <p style="margin-bottom: 1rem;">Évolution prévue sur 4 mois :</p>
+            <div class="popup-item">
+                <strong>Mois 1 (Actuel)</strong>
+                <p>94% de stock optimal • 12,400 unités</p>
+            </div>
+            <div class="popup-item">
+                <strong>Mois 2</strong>
+                <p>98% de stock optimal • 13,100 unités (+5.6%)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Mois 3</strong>
+                <p>105% de stock optimal • 14,200 unités (+8.4%)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Mois 4</strong>
+                <p>109% de stock optimal • 14,800 unités (+4.2%)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-economies">
+        <div class="popup-header">
+            <h3> Sources d'Économies</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Renégociation fournisseur Metalco</strong>
+                <p>Économie : 1,2M DA • -8% sur prix acier</p>
+            </div>
+            <div class="popup-item">
+                <strong>Regroupement commandes plastiques</strong>
+                <p>Économie : 850K DA • Remise volume 12%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Changement fournisseur emballages</strong>
+                <p>Économie : 680K DA • Meilleur tarif trouvé</p>
+            </div>
+            <div class="popup-item">
+                <strong>Optimisation délais de paiement</strong>
+                <p>Économie : 770K DA • Négociation 60 jours net</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-maintenance">
+        <div class="popup-header">
+            <h3> Calendrier de Maintenance</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <p style="margin-bottom: 1rem;">Prévisions sur 28 jours :</p>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; text-align: center; font-size: 0.75rem; color: #64748b; margin-bottom: 0.5rem;">
+                <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div>
+            </div>
+            <div class="mini-calendar">
+                <div class="calendar-day green">1</div>
+                <div class="calendar-day green">2</div>
+                <div class="calendar-day orange">3</div>
+                <div class="calendar-day green">4</div>
+                <div class="calendar-day green">5</div>
+                <div class="calendar-day green">6</div>
+                <div class="calendar-day green">7</div>
+                <div class="calendar-day orange">8</div>
+                <div class="calendar-day green">9</div>
+                <div class="calendar-day green">10</div>
+                <div class="calendar-day green">11</div>
+                <div class="calendar-day red">12</div>
+                <div class="calendar-day green">13</div>
+                <div class="calendar-day green">14</div>
+                <div class="calendar-day green">15</div>
+                <div class="calendar-day orange">16</div>
+                <div class="calendar-day green">17</div>
+                <div class="calendar-day green">18</div>
+                <div class="calendar-day green">19</div>
+                <div class="calendar-day green">20</div>
+                <div class="calendar-day orange">21</div>
+                <div class="calendar-day green">22</div>
+                <div class="calendar-day green">23</div>
+                <div class="calendar-day green">24</div>
+                <div class="calendar-day red">25</div>
+                <div class="calendar-day green">26</div>
+                <div class="calendar-day orange">27</div>
+                <div class="calendar-day green">28</div>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.85rem;">
+                <p><span style="color: #059669;">🟢 </span> Aucun risque</p>
+                <p><span style="color: #ea580c;">🟠 </span> Maintenance préventive planifiée</p>
+                <p><span style="color: #dc2626;">🔴</span> Risque de panne élevé</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-tresorerie">
+        <div class="popup-header">
+            <h3> Répartition Trésorerie Actuelle</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Caisse</strong>
+                <p>20M DA • 16.7% de la trésorerie totale</p>
+            </div>
+            <div class="popup-item">
+                <strong>Comptes bancaires</strong>
+                <p>100M DA • 83.3% de la trésorerie totale</p>
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: #eff6ff; border-radius: 8px;">
+                <strong style="color: #1e3a8a;">Total Trésorerie</strong>
+                <p style="font-size: 1.5rem; font-weight: bold; color: #1e3a8a; margin-top: 0.5rem;">120M DA</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-tresorerie-prev">
+        <div class="popup-header">
+            <h3> Prévision Trésorerie</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <p style="margin-bottom: 1rem;">Évolution prévisionnelle sur 4 semaines :</p>
+            <div class="popup-item">
+                <strong>Semaine 1</strong>
+                <p>118M DA • Légère baisse due aux paiements fournisseurs</p>
+            </div>
+            <div class="popup-item">
+                <strong>Semaine 2</strong>
+                <p>112M DA • Paie mensuelle + charges sociales</p>
+            </div>
+            <div class="popup-item">
+                <strong>Semaine 3</strong>
+                <p>125M DA • Encaissements clients importants</p>
+            </div>
+            <div class="popup-item">
+                <strong>Semaine 4</strong>
+                <p style="color: #059669; font-weight: 600;">135M DA • Solde positif attendu</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-effectif">
+        <div class="popup-header">
+            <h3> Répartition de l'Effectif</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Production</strong>
+                <p>142 employés • 49.5% de l'effectif total</p>
+            </div>
+            <div class="popup-item">
+                <strong>Commerce & Marketing</strong>
+                <p>58 employés • 20.2% de l'effectif total</p>
+            </div>
+            <div class="popup-item">
+                <strong>Achats & Logistique</strong>
+                <p>35 employés • 12.2% de l'effectif total</p>
+            </div>
+            <div class="popup-item">
+                <strong>Finance</strong>
+                <p>28 employés • 9.8% de l'effectif total</p>
+            </div>
+            <div class="popup-item">
+                <strong>Ressources Humaines</strong>
+                <p>24 employés • 8.4% de l'effectif total</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-turnover">
+        <div class="popup-header">
+            <h3> Analyse du Turnover</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <p style="margin-bottom: 1rem;">Taux de turnover : 8.2% (24 départs sur 12 mois)</p>
+            <div class="popup-item">
+                <strong>Services les plus touchés</strong>
+                <p>Production : 12% • Commerce : 9% • Achats : 6%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Raisons principales</strong>
+                <p>• Opportunités externes (45%)<br>• Conditions de travail (30%)<br>• Rémunération (25%)</p>
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: #fef3c7; border-radius: 8px;">
+                <strong style="color: #d97706;"> Attention</strong>
+                <p style="margin-top: 0.5rem;">Le turnover dépasse la moyenne du secteur (6%). Action recommandée.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-absenteisme">
+        <div class="popup-header">
+            <h3> Analyse de l'Absentéisme</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <p style="margin-bottom: 1rem;">Taux d'absentéisme : 4.8% ce mois</p>
+            <div class="popup-item">
+                <strong>Causes d'absence</strong>
+                <p>• Maladie : 45% (62 jours)<br>• Congés : 30% (41 jours)<br>• Retards : 15% (21 jours)<br>• Accident de travail : 10% (14 jours)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Évolution mensuelle</strong>
+                <p>Mois -3 : 5.2% • Mois -2 : 5.0% • Mois -1 : 4.9% • Ce mois : 4.8%</p>
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: #d1fae5; border-radius: 8px;">
+                <strong style="color: #059669;">✓ Tendance positive</strong>
+                <p style="margin-top: 0.5rem;">L'absentéisme diminue progressivement (-0.4 points sur 3 mois)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-ca">
+        <div class="popup-header">
+            <h3> Détail du Chiffre d'Affaires</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>CA du jour</strong>
+                <p>9.2M DA • Objectif quotidien : 9.0M DA ✓</p>
+            </div>
+            <div class="popup-item">
+                <strong>CA de la semaine</strong>
+                <p>62.5M DA • Objectif hebdomadaire : 65M DA</p>
+            </div>
+            <div class="popup-item">
+                <strong>CA du mois</strong>
+                <p style="color: #059669; font-weight: 600;">280M DA • Objectif mensuel : 270M DA ✓</p>
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: #eff6ff; border-radius: 8px;">
+                <strong style="color: #1e3a8a;">Projection fin de mois</strong>
+                <p style="margin-top: 0.5rem;">290M DA attendus (+3.7% vs objectif)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-conversion">
+        <div class="popup-header">
+            <h3>Analyse du Taux de Conversion</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Leads totaux</strong>
+                <p>2,840 prospects contactés ce mois</p>
+            </div>
+            <div class="popup-item">
+                <strong>Clients signés</strong>
+                <p>355 nouveaux clients • Taux de conversion : 12.5%</p>
+            </div>
+            <p style="margin: 1rem 0; font-weight: 600; color: #1e3a8a;">Conversion par canal :</p>
+            <div class="popup-item">
+                <strong>Email Marketing</strong>
+                <p>Taux : 15.2% • 152 conversions sur 1,000 leads</p>
+            </div>
+            <div class="popup-item">
+                <strong>Réseaux Sociaux</strong>
+                <p>Taux : 11.8% • 118 conversions sur 1,000 leads</p>
+            </div>
+            <div class="popup-item">
+                <strong>Google Ads</strong>
+                <p>Taux : 10.3% • 85 conversions sur 840 leads</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-clients">
+        <div class="popup-header">
+            <h3> Base Clients</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Clients actifs totaux</strong>
+                <p>842 clients dans la base</p>
+            </div>
+            <div class="popup-item">
+                <strong>Nouveaux clients (ce mois)</strong>
+                <p style="color: #059669; font-weight: 600;">+48 nouveaux clients • Croissance de 6.0%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Clients perdus (ce mois)</strong>
+                <p>-12 clients • Taux de rétention : 98.6%</p>
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: #d1fae5; border-radius: 8px;">
+                <strong style="color: #059669;">✓ Croissance saine</strong>
+                <p style="margin-top: 0.5rem;">Le portefeuille clients augmente de façon constante (+5.8% sur 3 mois)</p>
+            </div>
+        </div>
+    </div>
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        let charts = {};
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            if (pageId === 'dashboardPage') {
+                setTimeout(initCharts, 100);
+            }
+        }
+
+        function logout() {
+            // On quitte la page d'accueil et on revient à la page de login
+            window.location.href = 'login.html';
+        }
+
+        function openPopup(popupId) {
+            closeAllPopups();
+            document.getElementById(popupId).classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeAllPopups() {
+            document.querySelectorAll('.detail-popup').forEach(popup => {
+                popup.classList.remove('active');
+            });
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAllPopups();
+            }
+        });
+
+        function initCharts() {
+            // Destroy existing charts if any
+            Object.values(charts).forEach(chart => {
+                if (chart) chart.destroy();
+            });
+            charts = {};
+
+            // Chart 1: Performance par Service
+            const ctxPerf = document.getElementById('chartPerformance');
+            if (ctxPerf) {
+                charts.performance = new Chart(ctxPerf, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Achats', 'Production', 'Finance', 'RH', 'Commerce'],
+                        datasets: [{
+                            label: 'Performance (%)',
+                            data: [89, 92, 85, 82, 87],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(168, 85, 247, 0.8)',
+                                'rgba(236, 72, 153, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(59, 130, 246)',
+                                'rgb(34, 197, 94)',
+                                'rgb(251, 191, 36)',
+                                'rgb(168, 85, 247)',
+                                'rgb(236, 72, 153)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 2: Évolution Stock
+            const ctxStock = document.getElementById('chartStock');
+            if (ctxStock) {
+                charts.stock = new Chart(ctxStock, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mois 1 (Actuel)', 'Mois 2', 'Mois 3', 'Mois 4'],
+                        datasets: [{
+                            label: 'Stock optimal (%)',
+                            data: [94, 98, 105, 109],
+                            borderColor: 'rgb(34, 197, 94)',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3
+                        }, {
+                            label: 'Unités',
+                            data: [12400, 13100, 14200, 14800],
+                            borderColor: 'rgb(59, 130, 246)',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3,
+                            yAxisID: 'y1'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        scales: {
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                grid: {
+                                    drawOnChartArea: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 3: Trésorerie
+            const ctxTresorerie = document.getElementById('chartTresorerie');
+            if (ctxTresorerie) {
+                charts.tresorerie = new Chart(ctxTresorerie, {
+                    type: 'line',
+                    data: {
+                        labels: ['Actuel', 'Semaine 1', 'Semaine 2', 'Semaine 3', 'Semaine 4'],
+                        datasets: [{
+                            label: 'Trésorerie (M DA)',
+                            data: [120, 118, 112, 125, 135],
+                            borderColor: 'rgb(30, 58, 138)',
+                            backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + 'M DA';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 4: Répartition Effectif
+            const ctxEffectif = document.getElementById('chartEffectif');
+            if (ctxEffectif) {
+                charts.effectif = new Chart(ctxEffectif, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Production', 'Commerce & Marketing', 'Achats & Logistique', 'Finance', 'RH'],
+                        datasets: [{
+                            data: [142, 58, 35, 28, 24],
+                            backgroundColor: [
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(168, 85, 247, 0.8)',
+                                'rgba(236, 72, 153, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(34, 197, 94)',
+                                'rgb(59, 130, 246)',
+                                'rgb(251, 191, 36)',
+                                'rgb(168, 85, 247)',
+                                'rgb(236, 72, 153)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        let value = context.parsed || 0;
+                                        let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        let percentage = ((value / total) * 100).toFixed(1);
+                                        return label + ': ' + value + ' (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 5: Chiffre d'Affaires
+            const ctxCA = document.getElementById('chartCA');
+            if (ctxCA) {
+                charts.ca = new Chart(ctxCA, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jour', 'Semaine', 'Mois', 'Projection'],
+                        datasets: [{
+                            label: 'CA (M DA)',
+                            data: [9.2, 62.5, 280, 290],
+                            backgroundColor: [
+                                'rgba(34, 197, 94, 0.7)',
+                                'rgba(59, 130, 246, 0.7)',
+                                'rgba(30, 58, 138, 0.8)',
+                                'rgba(168, 85, 247, 0.7)'
+                            ],
+                            borderColor: [
+                                'rgb(34, 197, 94)',
+                                'rgb(59, 130, 246)',
+                                'rgb(30, 58, 138)',
+                                'rgb(168, 85, 247)'
+                            ],
+                            borderWidth: 2
+                        }, {
+                            label: 'Objectif (M DA)',
+                            data: [9.0, 65, 270, 270],
+                            backgroundColor: 'rgba(203, 213, 225, 0.5)',
+                            borderColor: 'rgb(148, 163, 184)',
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + 'M DA';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 6: Alertes par Criticité
+            const ctxAlertes = document.getElementById('chartAlertes');
+            if (ctxAlertes) {
+                charts.alertes = new Chart(ctxAlertes, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Critiques', 'Moyennes', 'Faibles'],
+                        datasets: [{
+                            data: [3, 4, 0],
+                            backgroundColor: [
+                                'rgba(220, 38, 38, 0.8)',
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(34, 197, 94, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(220, 38, 38)',
+                                'rgb(245, 158, 11)',
+                                'rgb(34, 197, 94)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 7: Taux de Conversion par Canal
+            const ctxConversion = document.getElementById('chartConversion');
+            if (ctxConversion) {
+                charts.conversion = new Chart(ctxConversion, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Email Marketing', 'Réseaux Sociaux', 'Google Ads'],
+                        datasets: [{
+                            label: 'Taux de conversion (%)',
+                            data: [15.2, 11.8, 10.3],
+                            backgroundColor: [
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(251, 191, 36, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(34, 197, 94)',
+                                'rgb(59, 130, 246)',
+                                'rgb(251, 191, 36)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 8: Économies Réalisées
+            const ctxEconomies = document.getElementById('chartEconomies');
+            if (ctxEconomies) {
+                charts.economies = new Chart(ctxEconomies, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Renégociation Metalco', 'Regroupement commandes', 'Changement fournisseur', 'Délais paiement'],
+                        datasets: [{
+                            label: 'Économies (K DA)',
+                            data: [1200, 850, 680, 770],
+                            backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                            borderColor: 'rgb(34, 197, 94)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + 'K DA';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>

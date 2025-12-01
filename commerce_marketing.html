@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commerce & Marketing - ManagerTec</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1e3a8a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections (pour montrer/cacher les vues) */
+        .module-section {
+            display: none;
+        }
+
+        .module-section.active {
+            display: block;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Objectives Grid */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .objective-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .objective-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border-color: #1e3a8a;
+        }
+
+        .objective-card h3 {
+            color: #1e3a8a;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .objective-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .objective-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* KPI Cards (accueil) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .kpi-card h4 {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-trend {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .kpi-trend.positive {
+            color: #059669;
+        }
+
+        .kpi-trend.negative {
+            color: #dc2626;
+        }
+
+        .kpi-trend.neutral {
+            color: #64748b;
+        }
+
+        /* Alerts & Recommendations */
+        .alerts-recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .alert-card, .recommendation-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-card h3, .recommendation-card h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-item {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .alert-critical {
+            background: #fef2f2;
+            border-left-color: #dc2626;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            border-left-color: #f59e0b;
+        }
+
+        .alert-info {
+            background: #eff6ff;
+            border-left-color: #3b82f6;
+        }
+
+        .alert-item strong {
+            display: block;
+            color: #1e3a8a;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .recommendation-item {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: #f0fdf4;
+            border-radius: 8px;
+            border-left: 4px solid #059669;
+        }
+
+        .recommendation-item strong {
+            display: block;
+            color: #1e3a8a;
+            margin-bottom: 0.25rem;
+        }
+
+        .recommendation-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-card h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Popups (communs) */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .popup-overlay.active {
+            display: block;
+        }
+
+        .detail-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .detail-popup.active {
+            display: block;
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .popup-header h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .close-btn:hover {
+            color: #1e3a8a;
+        }
+
+        .popup-content {
+            color: #475569;
+        }
+
+        .popup-item {
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .popup-item strong {
+            color: #1e3a8a;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Styles spécifiques à l'objectif KPIs/Ventes */
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .action-card.urgent {
+            border-left-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .action-card.important {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .action-card h4 {
+            color: #1e3a8a;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .referentiel-section,
+        .simulation-section,
+        .recommendations-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .referentiel-section h3,
+        .simulation-section h3,
+        .recommendations-section h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .referentiel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .referentiel-card {
+            padding: 1.25rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #1e3a8a;
+        }
+
+        .referentiel-card h4 {
+            color: #1e3a8a;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .referentiel-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .referentiel-card li {
+            color: #64748b;
+            font-size: 0.9rem;
+            padding: 0.25rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .referentiel-card li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+
+        .simulation-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .control-group input,
+        .control-group select {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: #1e3a8a;
+        }
+
+        .simulation-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .simulation-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .simulation-results {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: #f0fdf4;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .simulation-results.active {
+            display: grid;
+        }
+
+        .result-item {
+            text-align: center;
+        }
+
+        .result-item h5 {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #059669;
+        }
+
+        .recommendation-item h4 {
+            color: #1e3a8a;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-impact {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #059669;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-retour {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            background: #e2e8f0;
+            color: #1e3a8a;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-retour:hover {
+            background: #cbd5f5;
+        }
+
+        /* Petites étiquettes / badges */
+        .tag-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background: #e5e7eb;
+            color: #374151;
+            margin-right: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .objectives-grid,
+            .alerts-recommendations,
+            .kpi-grid,
+            .charts-grid,
+            .actions-grid,
+            .referentiel-grid,
+            .simulation-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <img src="img/managertec.png" alt="ManagerTec Logo">
+            <span class="logo-text">ManagerTec</span>
+        </div>
+        <ul>
+            <li><a href="accueil.html">Accueil global</a></li>
+            <li><a href="javascript:history.back()">Retour</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- SECTION 1 : ACCUEIL COMMERCE & MARKETING -->
+        <section id="section-accueil" class="module-section active">
+            <div class="page-header">
+                <h1>Commerce & Marketing</h1>
+                <p>Pilotage des ventes, relation client et performance marketing</p>
+            </div>
+
+            <!-- KPI Summary -->
+            <div class="kpi-grid">
+                <div class="kpi-card" onclick="openPopup('popup-ca-detail')">
+                    <h4>Chiffre d'Affaires Mensuel</h4>
+                    <div class="kpi-value">280M DA</div>
+                    <div class="kpi-trend positive">↑ +8.5% vs mois dernier</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-conversion-detail')">
+                    <h4>Taux de Conversion Global</h4>
+                    <div class="kpi-value">12.5%</div>
+                    <div class="kpi-trend positive">↑ +1.2% ce mois</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-clients-detail')">
+                    <h4>Base Clients Active</h4>
+                    <div class="kpi-value">842</div>
+                    <div class="kpi-trend positive">↑ +48 nouveaux clients</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-churn-detail')">
+                    <h4>Taux de Churn</h4>
+                    <div class="kpi-value">3.2%</div>
+                    <div class="kpi-trend negative">↑ +0.5% (Vigilance)</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-panier-detail')">
+                    <h4>Panier Moyen</h4>
+                    <div class="kpi-value">332K DA</div>
+                    <div class="kpi-trend positive">↑ +5.8% ce mois</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-satisfaction-detail')">
+                    <h4>Satisfaction Client</h4>
+                    <div class="kpi-value">92%</div>
+                    <div class="kpi-trend positive">↑ +3% ce trimestre</div>
+                </div>
+            </div>
+
+            <!-- Objectives Section -->
+            <h2 class="section-header">Objectifs du Module</h2>
+            <div class="objectives-grid">
+                <div class="objective-card" onclick="showSection('section-kpi-ventes')">
+                    <div class="objective-icon"></div>
+                    <h3>Suivi des KPIs Commerciaux</h3>
+                    <p>Analyse des ventes, chiffre d'affaires, panier moyen, marge globale et taux de réachat</p>
+                </div>
+
+                <!-- MODIFIÉ : ouvre la section CRM -->
+                <div class="objective-card" onclick="showSection('section-crm')">
+                    <div class="objective-icon">👥</div>
+                    <h3>Gestion Relation Client (CRM)</h3>
+                    <p>Base clients centralisée, réclamations, tickets, historique interactions et satisfaction</p>
+                </div>
+
+                <!-- MODIFIÉ : ouvre la section Leads -->
+                <div class="objective-card" onclick="showSection('section-leads')">
+                    <div class="objective-icon">🎯</div>
+                    <h3>Prospection & Gestion des Leads</h3>
+                    <p>Lead scoring IA, tunnel de conversion, campagnes de nurturing et relances automatiques</p>
+                </div>
+
+                <div class="objective-card" onclick="alert('Ici tu pourras appeler la section Campagnes')">
+                    <div class="objective-icon">📢</div>
+                    <h3>Campagnes Marketing</h3>
+                    <p>Suivi des campagnes, KPIs marketing, ROI, optimisation des canaux et messages</p>
+                </div>
+
+                <div class="objective-card" onclick="alert('Ici tu pourras appeler la section Analyse Marché')">
+                    <div class="objective-icon">🌐</div>
+                    <h3>Analyse Marché & Positionnement</h3>
+                    <p>Analyse concurrentielle, tendances marché, positionnement prix et valeur</p>
+                </div>
+            </div>
+
+            <!-- Alerts & Recommendations -->
+            <h2 class="section-header">Alertes & Recommandations IA <span class="ai-badge">IA</span></h2>
+            <div class="alerts-recommendations">
+                <div class="alert-card">
+                    <h3>Alertes Actives</h3>
+                    <div class="alert-item alert-critical">
+                        <strong>CRITIQUE - Churn en hausse</strong>
+                        <p>Le taux de churn a augmenté de 0.8% ce mois dans le segment "Entreprises PME"</p>
+                    </div>
+
+                    <div class="alert-item alert-warning">
+                        <strong>MOYEN - Baisse conversion Email</strong>
+                        <p>Le taux de conversion des campagnes email a chuté de 15.2% à 11.3%</p>
+                    </div>
+
+                    <div class="alert-item alert-warning">
+                        <strong>MOYEN - Campagne Google Ads faible</strong>
+                        <p>ROI de la campagne "Produits Premium" en dessous de l'objectif (-25%)</p>
+                    </div>
+
+                    <div class="alert-item alert-info">
+                        <strong>INFO - Pic saisonnier détecté</strong>
+                        <p>L'IA anticipe une hausse de 18% des ventes dans 3 semaines</p>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <h3>Recommandations Intelligentes <span class="ai-badge">IA</span></h3>
+                    <div class="recommendation-item">
+                        <strong>Action prioritaire - Relancer segment PME</strong>
+                        <p>Impact estimé : +2.5M DA • Campagne de rétention personnalisée recommandée</p>
+                    </div>
+                    <div class="recommendation-item">
+                        <strong>Optimiser campagne Email</strong>
+                        <p>Tester nouveau sujet et CTA • Potentiel : +4% taux de conversion</p>
+                    </div>
+                    <div class="recommendation-item">
+                        <strong>Réallouer budget Marketing</strong>
+                        <p>Réduire Google Ads (-30%) et augmenter Réseaux Sociaux (+45%)</p>
+                    </div>
+                    <div class="recommendation-item">
+                        <strong>Ajuster politique de prix</strong>
+                        <p>Opportunité détectée : augmentation de 3% sur gamme Premium sans impact volume</p>
+                    </div>
+                    <div class="recommendation-item">
+                        <strong>Anticiper pic de demande</strong>
+                        <p>Coordonner avec Production et Achats pour pic prévu dans 3 semaines</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <h2 class="section-header">Analyses Visuelles</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Évolution du CA (6 derniers mois)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartCA"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Performance par Canal Marketing</h3>
+                    <div class="chart-container">
+                        <canvas id="chartCanaux"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Répartition des Clients par Segment</h3>
+                    <div class="chart-container">
+                        <canvas id="chartSegmentsClients"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Tunnel de Conversion</h3>
+                    <div class="chart-container">
+                        <canvas id="chartFunnel"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : OBJECTIF KPIs & VENTES -->
+        <section id="section-kpi-ventes" class="module-section">
+            <button class="btn-retour" onclick="showSection('section-accueil')">← Retour au module Commerce & Marketing</button>
+
+            <div class="page-header">
+                <h1>Suivi des KPIs Commerciaux & Ventes</h1>
+                <p>Analyse complète de la performance commerciale et des ventes</p>
+            </div>
+
+            <!-- Actions du jour -->
+            <h2 class="section-header">Actions du Jour</h2>
+            <div class="actions-grid">
+                <div class="action-card urgent">
+                    <h4>URGENT - Relance Client Premium</h4>
+                    <p>Client Techno Solutions - Devis 45K DA en attente depuis 5 jours</p>
+                </div>
+
+                <div class="action-card important">
+                    <h4>Opportunité Chaude</h4>
+                    <p>Prospect Industries Algériennes - Score IA: 92/100 - Appel programmé 14h30</p>
+                </div>
+
+                <div class="action-card">
+                    <h4>Suivi Commande</h4>
+                    <p>8 commandes à valider aujourd'hui - Total: 120K DA</p>
+                </div>
+
+                <div class="action-card">
+                    <h4>Rapport Hebdomadaire</h4>
+                    <p>Préparer rapport de ventes pour réunion direction demain 10h</p>
+                </div>
+            </div>
+
+            <!-- Indicateurs & Statistiques -->
+            <h2 class="section-header">Indicateurs Clés de Performance</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card" onclick="openPopup('popup-ca-jour')">
+                    <h4>Chiffre d'Affaires Aujourd'hui</h4>
+                    <div class="kpi-value">9.2M DA</div>
+                    <div class="kpi-trend positive">↑ Objectif: 9.0M DA (102%)</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-ca-semaine')">
+                    <h4>CA Cette Semaine</h4>
+                    <div class="kpi-value">62.5M DA</div>
+                    <div class="kpi-trend negative">↓ Objectif: 65M DA (96%)</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-ca-mois')">
+                    <h4>CA Ce Mois</h4>
+                    <div class="kpi-value">280M DA</div>
+                    <div class="kpi-trend positive">↑ Objectif: 270M DA (104%)</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-panier')">
+                    <h4>Panier Moyen</h4>
+                    <div class="kpi-value">332K DA</div>
+                    <div class="kpi-trend positive">↑ +5.8% vs mois dernier</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-reachat')">
+                    <h4>Taux de Réachat</h4>
+                    <div class="kpi-value">68%</div>
+                    <div class="kpi-trend positive">↑ +3.5% ce trimestre</div>
+                </div>
+
+                <div class="kpi-card" onclick="openPopup('popup-marge')">
+                    <h4>Marge Globale</h4>
+                    <div class="kpi-value">28.5%</div>
+                    <div class="kpi-trend positive">↑ +1.2% ce mois</div>
+                </div>
+            </div>
+
+            <!-- Graphiques KPIs -->
+            <h2 class="section-header">Analyses Visuelles KPIs</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Évolution CA (12 derniers mois)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartCA12Mois"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>CA par Gamme de Produits</h3>
+                    <div class="chart-container">
+                        <canvas id="chartGammes"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Évolution du Panier Moyen (6 mois)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartPanierMoyen"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Répartition CA par Segment Client</h3>
+                    <div class="chart-container">
+                        <canvas id="chartSegmentsCA"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Taux de Marge par Gamme</h3>
+                    <div class="chart-container">
+                        <canvas id="chartMarges"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Objectifs vs Réalisé (Ce Mois)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartObjectifs"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module Référentiel -->
+            <h2 class="section-header">Module Référentiel - Règles Commerciales</h2>
+            <div class="referentiel-section">
+                <div class="referentiel-grid">
+                    <div class="referentiel-card">
+                        <h4>Politique de Prix</h4>
+                        <ul>
+                            <li>Gamme Premium: Marge min 35%</li>
+                            <li>Gamme Standard: Marge min 25%</li>
+                            <li>Gamme Entrée: Marge min 18%</li>
+                            <li>Révision trimestrielle des prix</li>
+                        </ul>
+                    </div>
+
+                    <div class="referentiel-card">
+                        <h4>Politique de Remise</h4>
+                        <ul>
+                            <li>Volume > 100K DA: -5%</li>
+                            <li>Volume > 500K DA: -8%</li>
+                            <li>Volume > 1M DA: -12%</li>
+                            <li>Clients fidèles (>2 ans): +2%</li>
+                        </ul>
+                    </div>
+
+                    <div class="referentiel-card">
+                        <h4>Scripts Commerciaux</h4>
+                        <ul>
+                            <li>Phase découverte: 10-15 min</li>
+                            <li>Présentation solution: 15-20 min</li>
+                            <li>Objections types: 8 réponses</li>
+                            <li>Closing: 3 techniques validées</li>
+                        </ul>
+                    </div>
+
+                    <div class="referentiel-card">
+                        <h4>Objectifs Commerciaux</h4>
+                        <ul>
+                            <li>CA mensuel: 270M DA minimum</li>
+                            <li>Nouveaux clients: 40 par mois</li>
+                            <li>Taux conversion: 12% minimum</li>
+                            <li>Panier moyen: 315K DA minimum</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation & Prévision IA -->
+            <h2 class="section-header">Simulation & Prévision <span class="ai-badge">IA</span></h2>
+            <div class="simulation-section">
+                <h3>Simulateur de Scénarios de Ventes</h3>
+                <p style="color: #64748b; margin-bottom: 1.5rem;">Testez différents scénarios pour prévoir l'impact sur le CA et la marge</p>
+                
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label>Variation Prix (%)</label>
+                        <input type="number" id="sim-prix" value="0" min="-20" max="20" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Variation Volume (%)</label>
+                        <input type="number" id="sim-volume" value="0" min="-50" max="50" step="5">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Gamme Ciblée</label>
+                        <select id="sim-gamme">
+                            <option value="toutes">Toutes les gammes</option>
+                            <option value="premium">Premium</option>
+                            <option value="standard">Standard</option>
+                            <option value="entree">Entrée</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Période Simulation</label>
+                        <select id="sim-periode">
+                            <option value="1">1 mois</option>
+                            <option value="3">3 mois</option>
+                            <option value="6">6 mois</option>
+                            <option value="12">12 mois</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="simulation-btn" onclick="runSimulation()">Lancer la Simulation IA</button>
+
+                <div class="simulation-results" id="simulationResults">
+                    <div class="result-item">
+                        <h5>CA Prévisionnel</h5>
+                        <div class="result-value" id="result-ca">-</div>
+                    </div>
+                    <div class="result-item">
+                        <h5>Variation CA</h5>
+                        <div class="result-value" id="result-variation">-</div>
+                    </div>
+                    <div class="result-item">
+                        <h5>Marge Prévisionnelle</h5>
+                        <div class="result-value" id="result-marge">-</div>
+                    </div>
+                    <div class="result-item">
+                        <h5>Impact Marge</h5>
+                        <div class="result-value" id="result-impact">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommandations Automatiques -->
+            <h2 class="section-header">Recommandations Automatiques <span class="ai-badge">IA</span></h2>
+            <div class="recommendations-section">
+                <div class="recommendation-item">
+                    <h4>Priorité 1 - Augmenter prix gamme Premium</h4>
+                    <p>L'IA détecte une élasticité faible sur la gamme Premium. Une augmentation de 3% n'impacterait pas le volume.</p>
+                    <p><strong>Impact estimé:</strong> +2.8M DA de CA mensuel supplémentaire</p>
+                    <span class="recommendation-impact">Impact Fort: +2.8M DA/mois</span>
+                </div>
+
+                <div class="recommendation-item">
+                    <h4>Priorité 2 - Cross-sell sur commandes Standard</h4>
+                    <p>68% des clients Standard n'achètent qu'un seul produit. Recommandation de bundle +15% de CA.</p>
+                    <p><strong>Impact estimé:</strong> +1.5M DA de CA mensuel</p>
+                    <span class="recommendation-impact">Impact Moyen: +1.5M DA/mois</span>
+                </div>
+
+                <div class="recommendation-item">
+                    <h4>Priorité 3 - Programme fidélité segment PME</h4>
+                    <p>Le taux de réachat PME (62%) est inférieur à la moyenne (68%). Programme de points recommandé.</p>
+                    <p><strong>Impact estimé:</strong> +6% taux de réachat, +800K DA mensuel</p>
+                    <span class="recommendation-impact">Impact Moyen: +800K DA/mois</span>
+                </div>
+
+                <div class="recommendation-item">
+                    <h4>Priorité 4 - Coordination avec Production</h4>
+                    <p>L'IA prévoit un pic de demande dans 3 semaines (+18% volume). Alerter Production et Achats maintenant.</p>
+                    <p><strong>Action:</strong> Réunion inter-services dans 48h maximum</p>
+                    <span class="recommendation-impact">Prévention Rupture</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 : OBJECTIF CRM & RELATION CLIENT -->
+        <section id="section-crm" class="module-section">
+            <button class="btn-retour" onclick="showSection('section-accueil')">← Retour au module Commerce & Marketing</button>
+
+            <div class="page-header">
+                <h1>CRM & Relation Client</h1>
+                <p>Suivi de la base clients, des interactions et de la satisfaction</p>
+            </div>
+
+            <h2 class="section-header">Indicateurs CRM</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Clients dans la base</h4>
+                    <div class="kpi-value">1 240</div>
+                    <div class="kpi-trend positive">↑ +82 ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Clients actifs (30 jours)</h4>
+                    <div class="kpi-value">845</div>
+                    <div class="kpi-trend positive">↑ 68.1% actifs</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Tickets ouverts</h4>
+                    <div class="kpi-value">24</div>
+                    <div class="kpi-trend negative">↑ +5 vs semaine dernière</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Satisfaction (NPS)</h4>
+                    <div class="kpi-value">+68</div>
+                    <div class="kpi-trend positive">Niveau excellent</div>
+                </div>
+            </div>
+
+            <h2 class="section-header">Actions CRM du Jour</h2>
+            <div class="actions-grid">
+                <div class="action-card important">
+                    <h4>Relance clients à risque</h4>
+                    <p>15 clients avec baisse d'activité détectée par l'IA à recontacter avant fin de journée.</p>
+                </div>
+                <div class="action-card">
+                    <h4>Traitement des tickets urgents</h4>
+                    <p>4 tickets "P1" en attente de réponse depuis plus de 4h.</p>
+                </div>
+                <div class="action-card">
+                    <h4>Campagne de satisfaction</h4>
+                    <p>Lancer l'enquête post-projet auprès de 32 clients livrés cette semaine.</p>
+                </div>
+                <div class="action-card">
+                    <h4>Mise à jour fiches clients</h4>
+                    <p>Vérifier les coordonnées de 20 comptes clés (emails & téléphones).</p>
+                </div>
+            </div>
+
+            <h2 class="section-header">Segmentation & Suivi Clients</h2>
+            <div class="referentiel-section">
+                <div class="referentiel-grid">
+                    <div class="referentiel-card">
+                        <h4>Segmentation Clients</h4>
+                        <ul>
+                            <li><span class="tag-badge">GE</span> Grandes entreprises stratégiques</li>
+                            <li><span class="tag-badge">PME</span> Cœur de cible, volume principal</li>
+                            <li><span class="tag-badge">TPE</span> Forte granularité, potentiel cross-sell</li>
+                            <li><span class="tag-badge">VIP</span> 80/20 : top clients à très forte valeur</li>
+                        </ul>
+                    </div>
+                    <div class="referentiel-card">
+                        <h4>Règles de Suivi CRM</h4>
+                        <ul>
+                            <li>1 contact minimum tous les 30 jours pour les clients actifs</li>
+                            <li>Réponse ticket critique &lt; 2h, standard &lt; 24h</li>
+                            <li>Enquête satisfaction après chaque projet &gt; 100K DA</li>
+                            <li>Revue trimestrielle des comptes clés</li>
+                        </ul>
+                    </div>
+                    <div class="referentiel-card">
+                        <h4>Indicateurs de Santé Client (Health Score)</h4>
+                        <ul>
+                            <li>Score basé sur fréquence d'achat, tickets, satisfaction</li>
+                            <li>Score &lt; 50 : client à risque, plan d'action à déclencher</li>
+                            <li>Alertes automatiques envoyées à l'équipe account management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-header">Vision Synthétique CRM</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Répartition des clients par statut</h3>
+                    <div class="chart-container">
+                        <canvas id="chartCRMStatuts"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Tickets par type</h3>
+                    <div class="chart-container">
+                        <canvas id="chartCRMTickets"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 : OBJECTIF PROSPECTION & LEADS -->
+        <section id="section-leads" class="module-section">
+            <button class="btn-retour" onclick="showSection('section-accueil')">← Retour au module Commerce & Marketing</button>
+
+            <div class="page-header">
+                <h1>Prospection & Gestion des Leads</h1>
+                <p>Organisation de la prospection, scoring IA et suivi du tunnel de conversion</p>
+            </div>
+
+            <h2 class="section-header">Indicateurs Prospection</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Leads créés ce mois</h4>
+                    <div class="kpi-value">420</div>
+                    <div class="kpi-trend positive">↑ +18% vs mois dernier</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Leads actifs</h4>
+                    <div class="kpi-value">2 840</div>
+                    <div class="kpi-trend neutral">Pipeline stable</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Leads chauds (score &gt; 80)</h4>
+                    <div class="kpi-value">142</div>
+                    <div class="kpi-trend positive">↑ +18 cette semaine</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Taux de conversion global</h4>
+                    <div class="kpi-value">12.5%</div>
+                    <div class="kpi-trend positive">↑ +1.2% ce mois</div>
+                </div>
+            </div>
+
+            <h2 class="section-header">Actions Prospection du Jour</h2>
+            <div class="actions-grid">
+                <div class="action-card important">
+                    <h4>Relance leads chauds</h4>
+                    <p>25 leads avec score &gt; 85 sans contact depuis 3 jours.</p>
+                </div>
+                <div class="action-card">
+                    <h4>Campagne LinkedIn</h4>
+                    <p>Lancer la séquence "Découverte PME Tech" (liste 80 prospects ciblés).</p>
+                </div>
+                <div class="action-card">
+                    <h4>Qualification des nouveaux leads</h4>
+                    <p>32 leads à qualifier issus des formulaires site web.</p>
+                </div>
+                <div class="action-card">
+                    <h4>Nettoyage base marketing</h4>
+                    <p>Vérifier emails invalides / désabonnés pour garder une base saine.</p>
+                </div>
+            </div>
+
+            <h2 class="section-header">Tunnel de Conversion & Sources</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Tunnel de conversion Prospection</h3>
+                    <div class="chart-container">
+                        <canvas id="chartProspectionFunnel"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Leads par source</h3>
+                    <div class="chart-container">
+                        <canvas id="chartProspectionSources"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-header">Référentiel Prospection</h2>
+            <div class="referentiel-section">
+                <div class="referentiel-grid">
+                    <div class="referentiel-card">
+                        <h4>Règles de Qualification</h4>
+                        <ul>
+                            <li>BANT ou équivalent : Budget, Autorité, Need, Timing</li>
+                            <li>Lead non qualifié → nurturing automatique</li>
+                            <li>Lead chaud → transfert direct à l'équipe commerciale</li>
+                        </ul>
+                    </div>
+                    <div class="referentiel-card">
+                        <h4>Scoring IA</h4>
+                        <ul>
+                            <li>Score 0–59 : froid • emails automatisés</li>
+                            <li>Score 60–79 : tiède • relance SDR</li>
+                            <li>Score 80–100 : chaud • appel sous 24h</li>
+                            <li>Modèle mis à jour tous les mois</li>
+                        </ul>
+                    </div>
+                    <div class="referentiel-card">
+                        <h4>Bonnes Pratiques Prospection</h4>
+                        <ul>
+                            <li>Minimum 5 touches (emails, appels, LinkedIn...)</li>
+                            <li>Scripts personnalisés par secteur</li>
+                            <li>Suivi systématique dans le CRM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Overlay unique pour TOUS les popups -->
+    <div class="popup-overlay" id="overlay" onclick="closeAllPopups()"></div>
+
+    <!-- Popups Accueil (inchangé) -->
+    <div class="detail-popup" id="popup-ca-detail">
+        <div class="popup-header">
+            <h3>Détail Chiffre d'Affaires</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>CA Aujourd'hui</strong>
+                <p>9.2M DA • Objectif : 9.0M DA (102%)</p>
+            </div>
+            <div class="popup-item">
+                <strong>CA Cette Semaine</strong>
+                <p>62.5M DA • Objectif : 65M DA (96%)</p>
+            </div>
+            <div class="popup-item">
+                <strong>CA Ce Mois</strong>
+                <p>280M DA • Objectif : 270M DA (104%)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Projection Fin de Mois</strong>
+                <p style="color: #059669; font-weight: 600;">290M DA attendus (+7.4% vs objectif)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Répartition par Gamme</strong>
+                <p>Standard : 45% • Premium : 35% • Entrée : 20%</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-conversion-detail">
+        <div class="popup-header">
+            <h3>Analyse du Taux de Conversion</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Leads Totaux</strong>
+                <p>2,840 prospects contactés ce mois</p>
+            </div>
+            <div class="popup-item">
+                <strong>Clients Signés</strong>
+                <p>355 nouveaux clients • Taux global : 12.5%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Par Canal</strong>
+                <p>Email : 15.2% • Réseaux Sociaux : 11.8% • Google Ads : 10.3% • Direct : 18.5%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Évolution</strong>
+                <p>M-3 : 11.8% • M-2 : 11.5% • M-1 : 12.1% • Ce mois : 12.5%</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-clients-detail">
+        <div class="popup-header">
+            <h3>Base Clients Active</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Total Clients Actifs</strong>
+                <p>842 clients dans la base</p>
+            </div>
+            <div class="popup-item">
+                <strong>Nouveaux Clients (ce mois)</strong>
+                <p style="color: #059669; font-weight: 600;">+48 nouveaux clients • Croissance : 6.0%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Clients Perdus (ce mois)</strong>
+                <p>-12 clients • Taux de rétention : 98.6%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Répartition par Segment</strong>
+                <p>Grandes Entreprises : 15% • PME : 48% • TPE/Indépendants : 37%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Clients Premium</strong>
+                <p>124 clients (15%) générant 42% du CA</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-churn-detail">
+        <div class="popup-header">
+            <h3>Analyse du Churn</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Taux de Churn Actuel</strong>
+                <p>3.2% • Moyenne sectorielle : 2.5%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Clients à Risque (IA)</strong>
+                <p style="color: #dc2626; font-weight: 600;">38 clients identifiés à risque élevé de départ</p>
+            </div>
+            <div class="popup-item">
+                <strong>Raisons Principales</strong>
+                <p>Prix : 42% • Qualité service : 28% • Concurrence : 20% • Autres : 10%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Segments les Plus Touchés</strong>
+                <p>PME : 4.8% • TPE : 3.1% • Grandes Entreprises : 1.2%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Actions Recommandées</strong>
+                <p>Campagne de rétention ciblée • Appels personnalisés • Offres spéciales</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-panier-detail">
+        <div class="popup-header">
+            <h3>Analyse du Panier Moyen</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Panier Moyen Global</strong>
+                <p>332K DA • +5.8% vs mois dernier</p>
+            </div>
+            <div class="popup-item">
+                <strong>Par Segment Client</strong>
+                <p>Grandes Entreprises : 1.2M DA • PME : 485K DA • TPE : 125K DA</p>
+            </div>
+            <div class="popup-item">
+                <strong>Par Gamme Produit</strong>
+                <p>Premium : 680K DA • Standard : 320K DA • Entrée : 95K DA</p>
+            </div>
+            <div class="popup-item">
+                <strong>Taux de Cross-Sell</strong>
+                <p>28% des commandes incluent des produits complémentaires</p>
+            </div>
+            <div class="popup-item">
+                <strong>Opportunité Up-Sell</strong>
+                <p style="color: #059669;">142 clients identifiés pour montée en gamme (+15% CA potentiel)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-satisfaction-detail">
+        <div class="popup-header">
+            <h3>Satisfaction Client</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Score NPS (Net Promoter Score)</strong>
+                <p>+68 • Excellent (>50 = Excellent)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Taux de Satisfaction Global</strong>
+                <p>92% • +3% ce trimestre</p>
+            </div>
+            <div class="popup-item">
+                <strong>Répartition des Avis</strong>
+                <p>Très satisfait : 65% • Satisfait : 27% • Neutre : 5% • Insatisfait : 3%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Enquêtes Complétées</strong>
+                <p>348 réponses ce mois • Taux de réponse : 41%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Points d'Amélioration Identifiés</strong>
+                <p>Délais de livraison • Support technique • Documentation produit</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popups Objectif KPIs/Ventes -->
+    <div class="detail-popup" id="popup-ca-jour">
+        <div class="popup-header">
+            <h3>CA Aujourd'hui - Détail</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>CA Actuel (à ce moment)</strong>
+                <p>9.2M DA à 16h30</p>
+            </div>
+            <div class="popup-item">
+                <strong>Objectif Journalier</strong>
+                <p>9.0M DA • Atteint à 102%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Nombre de Commandes</strong>
+                <p>28 commandes validées aujourd'hui</p>
+            </div>
+            <div class="popup-item">
+                <strong>Répartition par Gamme</strong>
+                <p>Premium: 3.8M DA • Standard: 4.2M DA • Entrée: 1.2M DA</p>
+            </div>
+            <div class="popup-item">
+                <strong>Projection Fin de Journée</strong>
+                <p style="color: #059669; font-weight: 600;">9.8M DA estimés à 18h</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-ca-semaine">
+        <div class="popup-header">
+            <h3>CA Cette Semaine - Détail</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>CA Hebdomadaire</strong>
+                <p>62.5M DA (Jour 1 à 5)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Objectif Hebdomadaire</strong>
+                <p>65M DA • Atteint à 96%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Écart à Objectif</strong>
+                <p style="color: #f59e0b;">-2.5M DA • Rattrapage possible</p>
+            </div>
+            <div class="popup-item">
+                <strong>Meilleure Journée</strong>
+                <p>Mardi: 13.5M DA • Pire: Lundi 11.2M DA</p>
+            </div>
+            <div class="popup-item">
+                <strong>Actions Recommandées</strong>
+                <p>Intensifier prospection fin de semaine • Relancer 12 devis en attente</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-ca-mois">
+        <div class="popup-header">
+            <h3>CA Ce Mois - Détail</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>CA Mensuel Actuel</strong>
+                <p>280M DA (Jour 1 à 25)</p>
+            </div>
+            <div class="popup-item">
+                <strong>Objectif Mensuel</strong>
+                <p>270M DA • Déjà dépassé de 104%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Progression vs Mois Dernier</strong>
+                <p style="color: #059669; font-weight: 600;">+8.5% • Excellent</p>
+            </div>
+            <div class="popup-item">
+                <strong>Projection Fin de Mois</strong>
+                <p>290M DA estimés • +7.4% vs objectif</p>
+            </div>
+            <div class="popup-item">
+                <strong>Nombre de Clients Actifs</strong>
+                <p>842 clients • +48 nouveaux ce mois</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-panier">
+        <div class="popup-header">
+            <h3>Panier Moyen - Analyse</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Panier Moyen Global</strong>
+                <p>332K DA • +5.8% vs mois dernier</p>
+            </div>
+            <div class="popup-item">
+                <strong>Par Segment</strong>
+                <p>Grandes Entreprises: 1.2M DA • PME: 485K DA • TPE: 125K DA</p>
+            </div>
+            <div class="popup-item">
+                <strong>Par Canal</strong>
+                <p>Direct: 425K DA • Email: 290K DA • Réseaux: 245K DA</p>
+            </div>
+            <div class="popup-item">
+                <strong>Évolution 6 Mois</strong>
+                <p>Mai: 295K • Juin: 305K • Juil: 310K • Août: 318K • Sept: 325K • Oct: 332K</p>
+            </div>
+            <div class="popup-item">
+                <strong>Opportunité</strong>
+                <p style="color: #059669;">142 clients identifiés pour up-sell (+15% panier potentiel)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-reachat">
+        <div class="popup-header">
+            <h3>Taux de Réachat - Analyse</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Taux Global</strong>
+                <p>68% des clients ont acheté plus d'une fois</p>
+            </div>
+            <div class="popup-item">
+                <strong>Par Segment</strong>
+                <p>Grandes Entreprises: 85% • PME: 62% • TPE: 58%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Délai Moyen de Réachat</strong>
+                <p>45 jours en moyenne</p>
+            </div>
+            <div class="popup-item">
+                <strong>Fréquence d'Achat</strong>
+                <p>2.8 commandes par client en moyenne sur 12 mois</p>
+            </div>
+            <div class="popup-item">
+                <strong>Clients à Risque</strong>
+                <p style="color: #dc2626;">85 clients sans achat depuis 60+ jours</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-popup" id="popup-marge">
+        <div class="popup-header">
+            <h3>Marge Globale - Analyse</h3>
+            <button class="close-btn" onclick="closeAllPopups()">✕</button>
+        </div>
+        <div class="popup-content">
+            <div class="popup-item">
+                <strong>Marge Globale</strong>
+                <p>28.5% • +1.2% vs mois dernier</p>
+            </div>
+            <div class="popup-item">
+                <strong>Marge par Gamme</strong>
+                <p>Premium: 38% • Standard: 26% • Entrée: 19%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Marge par Segment</strong>
+                <p>Grandes Entreprises: 24% • PME: 29% • TPE: 31%</p>
+            </div>
+            <div class="popup-item">
+                <strong>Impact Remises</strong>
+                <p>Remises moyennes: 6.2% • Coût: -4.5M DA ce mois</p>
+            </div>
+            <div class="popup-item">
+                <strong>Recommandation</strong>
+                <p style="color: #059669;">Augmenter prix Premium de 3% sans impact volume</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        /* Gestion des sections (accueil / objectifs) */
+        function showSection(sectionId) {
+            document.querySelectorAll('.module-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        /* Popups */
+        function openPopup(popupId) {
+            closeAllPopups();
+            document.getElementById(popupId).classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeAllPopups() {
+            document.querySelectorAll('.detail-popup').forEach(popup => {
+                popup.classList.remove('active');
+            });
+            const overlay = document.getElementById('overlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAllPopups();
+            }
+        });
+
+        /* Simulation IA (KPIs/Ventes) */
+        function runSimulation() {
+            const prix = parseFloat(document.getElementById('sim-prix').value);
+            const volume = parseFloat(document.getElementById('sim-volume').value);
+            const periode = parseInt(document.getElementById('sim-periode').value);
+
+            const caBase = 280; // M DA mensuel
+
+            const impactPrix = caBase * (prix / 100);
+            const impactVolume = caBase * (volume / 100);
+            const elasticite = -0.5;
+            const impactCroise = (prix * volume * elasticite) / 100;
+
+            const caNouveau = caBase + impactPrix + impactVolume + impactCroise;
+            const variation = ((caNouveau - caBase) / caBase * 100).toFixed(1);
+
+            const margeBase = 28.5;
+            const nouvelleMarge = margeBase + (prix * 0.3) - (volume * 0.1);
+            const impactMarge = (nouvelleMarge - margeBase).toFixed(1);
+
+            document.getElementById('result-ca').textContent = (caNouveau * periode).toFixed(1) + 'M DA';
+            document.getElementById('result-variation').textContent = (variation >= 0 ? '+' : '') + variation + '%';
+            document.getElementById('result-marge').textContent = nouvelleMarge.toFixed(1) + '%';
+            document.getElementById('result-impact').textContent = (impactMarge >= 0 ? '+' : '') + impactMarge + '%';
+
+            document.getElementById('simulationResults').classList.add('active');
+        }
+
+        /* Graphiques accueil + KPI/Ventes + CRM + Prospection */
+        window.addEventListener('load', function() {
+            // Accueil : CA 6 mois
+            const ctxCA = document.getElementById('chartCA');
+            if (ctxCA) {
+                new Chart(ctxCA, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre'],
+                        datasets: [{
+                            label: 'CA Réalisé (M DA)',
+                            data: [245, 252, 258, 265, 275, 280],
+                            borderColor: 'rgb(30, 58, 138)',
+                            backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3
+                        }, {
+                            label: 'Objectif (M DA)',
+                            data: [240, 245, 250, 255, 260, 270],
+                            borderColor: 'rgb(148, 163, 184)',
+                            backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                            tension: 0.4,
+                            fill: false,
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: true, position: 'bottom' } },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                ticks: {
+                                    callback: value => value + 'M DA'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Accueil : Canaux marketing
+            const ctxCanaux = document.getElementById('chartCanaux');
+            if (ctxCanaux) {
+                new Chart(ctxCanaux, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Email Marketing', 'Réseaux Sociaux', 'Google Ads', 'Direct/Référence'],
+                        datasets: [{
+                            label: 'Taux de Conversion (%)',
+                            data: [15.2, 11.8, 10.3, 18.5],
+                            backgroundColor: [
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(168, 85, 247, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(34, 197, 94)',
+                                'rgb(59, 130, 246)',
+                                'rgb(251, 191, 36)',
+                                'rgb(168, 85, 247)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { callback: value => value + '%' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Accueil : Segments clients
+            const ctxSegmentsClients = document.getElementById('chartSegmentsClients');
+            if (ctxSegmentsClients) {
+                new Chart(ctxSegmentsClients, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Grandes Entreprises', 'PME', 'TPE/Indépendants'],
+                        datasets: [{
+                            data: [126, 404, 312],
+                            backgroundColor: [
+                                'rgba(30, 58, 138, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(147, 197, 253, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(30, 58, 138)',
+                                'rgb(59, 130, 246)',
+                                'rgb(147, 197, 253)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        let value = context.parsed || 0;
+                                        let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        let percentage = ((value / total) * 100).toFixed(1);
+                                        return label + ': ' + value + ' clients (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Accueil : Funnel
+            const ctxFunnel = document.getElementById('chartFunnel');
+            if (ctxFunnel) {
+                new Chart(ctxFunnel, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Visiteurs', 'Leads', 'Opportunités', 'Négociations', 'Clients'],
+                        datasets: [{
+                            label: 'Nombre',
+                            data: [8500, 2840, 890, 485, 355],
+                            backgroundColor: [
+                                'rgba(147, 197, 253, 0.7)',
+                                'rgba(59, 130, 246, 0.7)',
+                                'rgba(30, 58, 138, 0.8)',
+                                'rgba(168, 85, 247, 0.8)',
+                                'rgba(34, 197, 94, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(147, 197, 253)',
+                                'rgb(59, 130, 246)',
+                                'rgb(30, 58, 138)',
+                                'rgb(168, 85, 247)',
+                                'rgb(34, 197, 94)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            /* Graphiques KPIs/Ventes */
+
+            const ctxCA12 = document.getElementById('chartCA12Mois');
+            if (ctxCA12) {
+                new Chart(ctxCA12, {
+                    type: 'line',
+                    data: {
+                        labels: ['Nov', 'Déc', 'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct'],
+                        datasets: [{
+                            label: 'CA Réalisé (M DA)',
+                            data: [220, 235, 228, 240, 245, 252, 258, 265, 272, 275, 278, 280],
+                            borderColor: 'rgb(30, 58, 138)',
+                            backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3
+                        }, {
+                            label: 'Objectif (M DA)',
+                            data: [215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270],
+                            borderColor: 'rgb(148, 163, 184)',
+                            backgroundColor: 'rgba(148, 163, 184, 0.05)',
+                            tension: 0.4,
+                            fill: false,
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: true, position: 'bottom' } },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                ticks: {
+                                    callback: value => value + 'M DA'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxGammes = document.getElementById('chartGammes');
+            if (ctxGammes) {
+                new Chart(ctxGammes, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Premium', 'Standard', 'Entrée'],
+                        datasets: [{
+                            data: [98, 126, 56],
+                            backgroundColor: [
+                                'rgba(30, 58, 138, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(147, 197, 253, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(30, 58, 138)',
+                                'rgb(59, 130, 246)',
+                                'rgb(147, 197, 253)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        let value = context.parsed || 0;
+                                        let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        let percentage = ((value / total) * 100).toFixed(1);
+                                        return label + ': ' + value + 'M DA (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxPanier = document.getElementById('chartPanierMoyen');
+            if (ctxPanier) {
+                new Chart(ctxPanier, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre'],
+                        datasets: [{
+                            label: 'Panier Moyen (K DA)',
+                            data: [295, 305, 310, 318, 325, 332],
+                            borderColor: 'rgb(34, 197, 94)',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: true, position: 'bottom' } },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                ticks: {
+                                    callback: value => value + 'K DA'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxSegmentsCA = document.getElementById('chartSegmentsCA');
+            if (ctxSegmentsCA) {
+                new Chart(ctxSegmentsCA, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Grandes Entreprises', 'PME', 'TPE/Indépendants'],
+                        datasets: [{
+                            label: 'CA (M DA)',
+                            data: [118, 98, 64],
+                            backgroundColor: [
+                                'rgba(30, 58, 138, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(147, 197, 253, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(30, 58, 138)',
+                                'rgb(59, 130, 246)',
+                                'rgb(147, 197, 253)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: value => value + 'M DA'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxMarges = document.getElementById('chartMarges');
+            if (ctxMarges) {
+                new Chart(ctxMarges, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Premium', 'Standard', 'Entrée'],
+                        datasets: [{
+                            label: 'Marge (%)',
+                            data: [38, 26, 19],
+                            backgroundColor: [
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(251, 191, 36, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(34, 197, 94)',
+                                'rgb(59, 130, 246)',
+                                'rgb(251, 191, 36)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: value => value + '%'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxObjectifs = document.getElementById('chartObjectifs');
+            if (ctxObjectifs) {
+                new Chart(ctxObjectifs, {
+                    type: 'bar',
+                    data: {
+                        labels: ['CA Mensuel', 'Nouveaux Clients', 'Taux Conversion', 'Panier Moyen'],
+                        datasets: [{
+                            label: 'Réalisé',
+                            data: [104, 120, 104, 105],
+                            backgroundColor: 'rgba(34, 197, 94, 0.8)',
+                            borderColor: 'rgb(34, 197, 94)',
+                            borderWidth: 2
+                        }, {
+                            label: 'Objectif',
+                            data: [100, 100, 100, 100],
+                            backgroundColor: 'rgba(203, 213, 225, 0.5)',
+                            borderColor: 'rgb(148, 163, 184)',
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: true, position: 'bottom' } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 130,
+                                ticks: {
+                                    callback: value => value + '%'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            /* CRM : graph statuts & tickets */
+            const ctxCRMStatuts = document.getElementById('chartCRMStatuts');
+            if (ctxCRMStatuts) {
+                new Chart(ctxCRMStatuts, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Actifs', 'À risque', 'Inactifs'],
+                        datasets: [{
+                            data: [845, 120, 275],
+                            backgroundColor: [
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(248, 113, 113, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(34, 197, 94)',
+                                'rgb(245, 158, 11)',
+                                'rgb(248, 113, 113)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+
+            const ctxCRMTickets = document.getElementById('chartCRMTickets');
+            if (ctxCRMTickets) {
+                new Chart(ctxCRMTickets, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Incident', 'Question', 'Demande changement', 'Autre'],
+                        datasets: [{
+                            label: 'Tickets ouverts',
+                            data: [8, 6, 5, 5],
+                            backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                            borderColor: 'rgb(59, 130, 246)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            /* Prospection : funnel & sources */
+            const ctxProspectionFunnel = document.getElementById('chartProspectionFunnel');
+            if (ctxProspectionFunnel) {
+                new Chart(ctxProspectionFunnel, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Leads initiaux', 'Qualifiés', 'Opportunités', 'Propositions', 'Signés'],
+                        datasets: [{
+                            label: 'Volume',
+                            data: [4200, 2100, 890, 520, 355],
+                            backgroundColor: [
+                                'rgba(147, 197, 253, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(37, 99, 235, 0.8)',
+                                'rgba(168, 85, 247, 0.8)',
+                                'rgba(34, 197, 94, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(147, 197, 253)',
+                                'rgb(59, 130, 246)',
+                                'rgb(37, 99, 235)',
+                                'rgb(168, 85, 247)',
+                                'rgb(34, 197, 94)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            const ctxProspectionSources = document.getElementById('chartProspectionSources');
+            if (ctxProspectionSources) {
+                new Chart(ctxProspectionSources, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Site Web', 'LinkedIn', 'Emailing', 'Recommandations', 'Événements'],
+                        datasets: [{
+                            data: [35, 25, 18, 12, 10],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(37, 99, 235, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(147, 197, 253, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(59, 130, 246)',
+                                'rgb(37, 99, 235)',
+                                'rgb(251, 191, 36)',
+                                'rgb(34, 197, 94)',
+                                'rgb(147, 197, 253)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

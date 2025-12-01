@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManagerTec - Module Achats (Fusion)</title>
+    <style>
+        /* ========= STYLES GÉNÉRAUX ========= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* ========= NAVIGATION ========= */
+        nav {
+            background: #1e3a8a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            
+        }
+        .logo img { height: 50px; width: auto; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: white;
+            transition: opacity 0.3s;
+        }
+        nav a:hover { opacity: 0.8; }
+
+        /* ========= CONTAINER ========= */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .page-header {
+            margin-bottom: 2rem;
+        }
+        .page-header h1 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .breadcrumb {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a {
+            color: #1e3a8a;
+        }
+
+        /* ========= UTILITAIRES ========= */
+        .hidden { display: none; }
+
+        .section,
+        .alerts-section,
+        .recommendations-section,
+        .risks-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .section-header h2 {
+            color: #1e3a8a;
+            font-size: 1.4rem;
+        }
+        .ai-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* ========= BOUTON RETOUR ========= */
+        .btn-back {
+            border: none;
+            background: transparent;
+            color: #1e3a8a;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        .btn-back:hover { text-decoration: underline; }
+
+        /* ========= STATS ========= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card,
+        .stat-box {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #1e3a8a;
+        }
+        .stat-card h3,
+        .stat-box h3 {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .stat-value,
+        .stat-box .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 0.25rem;
+        }
+        .stat-trend,
+        .stat-box .trend {
+            font-size: 0.85rem;
+            color: #059669;
+        }
+        .stat-trend.negative { color: #dc2626; }
+
+        /* ========= ALERTES ========= */
+        .alerts-section h2 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .alert-item {
+            padding: 1rem;
+            border-left: 4px solid;
+            margin-bottom: 0.75rem;
+            border-radius: 4px;
+            background: #f9fafb;
+        }
+        .alert-critical {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+        .alert-warning {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+        .alert-info {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .alert-item strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* ========= OBJECTIFS CARDS ========= */
+        .objectives-section h2 {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .objective-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.25s;
+            cursor: pointer;
+            display: block;
+        }
+        .objective-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        .objective-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+        .obj-depenses  .objective-icon { background: #dbeafe; }
+        .obj-fournisseurs .objective-icon { background: #fef3c7; }
+        .obj-offres .objective-icon { background: #d1fae5; }
+        .obj-stocks .objective-icon { background: #fce7f3; }
+        .obj-contrats .objective-icon { background: #e0e7ff; }
+
+        .objective-card h3 {
+            color: #1e3a8a;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .objective-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+        .objective-progress {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        .objective-progress-bar {
+            height: 100%;
+            background: #1e3a8a;
+            border-radius: 4px;
+        }
+
+        /* ========= RECOMMANDATIONS ========= */
+        .recommendations-section h2 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .recommendation-item,
+        .recommendation-box {
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .recommendation-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            display: block;
+        }
+        .recommendation-item .icon { font-size: 1.5rem; }
+        .recommendation-content strong,
+        .recommendation-box h4 {
+            color: #1e3a8a;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+        .recommendation-impact {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: #d1fae5;
+            color: #059669;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ========= TÂCHES / LISTES ========= */
+        .task-list { list-style: none; }
+        .task-item {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid;
+            background: #f8fafc;
+        }
+        .task-item strong {
+            display: block;
+            color: #1e3a8a;
+            margin-bottom: 0.25rem;
+        }
+        .task-item.urgent {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+        .task-item.normal {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+        .task-item.info {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        /* ========= TABLEAU GÉNÉRIQUE ========= */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .data-table th {
+            background: #f8fafc;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            color: #475569;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+        .data-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+        .data-table tr:hover {
+            background: #f8fafc;
+        }
+
+        /* ========= BOUTON PRINCIPAL ========= */
+        .btn-primary {
+            background: #1e3a8a;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-primary:hover { background: #1e40af; }
+
+        /* ========= GRILLES SPÉCIFIQUES SIMPLE (Fournisseurs / AO / Stocks / Contrats) ========= */
+        .fournisseur-grid,
+        .ao-grid,
+        .contrats-grid,
+        .stock-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        @media (min-width: 900px) {
+            .fournisseur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ao-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .contrats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        .fournisseur-card,
+        .ao-card,
+        .contrat-card,
+        .stock-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+        }
+
+        /* Stocks */
+        .stock-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr 120px;
+            gap: 1rem;
+            align-items: center;
+        }
+        .stock-name { font-weight: 600; color: #1e3a8a; }
+        .stock-level { font-weight: bold; }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill { height: 100%; }
+        .fill-critical { background: #dc2626; }
+        .fill-warning { background: #f59e0b; }
+        .fill-good { background: #059669; }
+        .btn-order {
+            background: #1e3a8a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Contrats badges */
+        .contrat-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-actif { background:#d1fae5; color:#059669; }
+        .status-expire-soon { background:#fed7aa; color:#ea580c; }
+        .status-expire { background:#fecaca; color:#dc2626; }
+
+        /* Charts */
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .chart-container h3 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .objectives-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .stock-item {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ===== Graphes plus petits ===== */
+.chart-small {
+    max-width: 500px;      /* largeur max du graphe */
+    margin: 0 auto 1.5rem; /* centré + marge en bas */
+}
+
+.chart-small canvas {
+    max-height: 300px;     /* hauteur réduite du graphe */
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- ========= NAV ========= -->
+    <nav>
+        <div class="logo">
+            <img src="img/managertec.png" alt="ManagerTec Logo">
+        </div>
+        <ul>
+             <li><a href="accueil.html">Accueil </a></li>
+            <li><a href="javascript:history.back()">Retour</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- ========================================================
+             VUE 0 : ACCUEIL MODULE ACHATS
+        ========================================================= -->
+        <div id="view-accueil" class="view-section">
+            <div class="page-header">
+                <h1> Achats</h1>
+                <div class="breadcrumb">
+                    Accueil /  Achats
+                </div>
+            </div>
+
+            <!-- Alertes -->
+            <div class="alerts-section">
+                <h2> Alertes & Notifications</h2>
+                <div class="alert-item alert-critical">
+                    <strong>Rupture de stock imminente</strong>
+                    <p>Matière première A23 : niveau critique (3 jours restants). Commande urgente recommandée.</p>
+                </div>
+                <div class="alert-item alert-warning">
+                    <strong>Fournisseur en alerte qualité</strong>
+                    <p>Fournisseur "Tecno Supply" : 3 non-conformités détectées ce mois. Revue recommandée.</p>
+                </div>
+                <div class="alert-item alert-info">
+                    <strong>Opportunité de négociation</strong>
+                    <p>Contrat "Acier Premium" expire dans 30 jours. Renégociation possible avec baisse de 8%.</p>
+                </div>
+            </div>
+
+            <!-- Stats globales achats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Dépenses Totales (Mois)</h3>
+                    <div class="stat-value">485K€</div>
+                    <div class="stat-trend">↓ -5.2% vs mois précédent</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Fournisseurs Actifs</h3>
+                    <div class="stat-value">127</div>
+                    <div class="stat-trend">↑ +3 nouveaux ce mois</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Délai Moyen Livraison</h3>
+                    <div class="stat-value">8.5j</div>
+                    <div class="stat-trend">↓ -1.2j amélioration</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Taux de Conformité</h3>
+                    <div class="stat-value">94%</div>
+                    <div class="stat-trend negative">↓ -2% à surveiller</div>
+                </div>
+            </div>
+
+            <!-- Recommandations IA -->
+            <div class="recommendations-section">
+                <h2>
+                     Recommandations IA
+                    <span class="ai-badge">INTELLIGENCE ARTIFICIELLE</span>
+                </h2>
+                <div class="recommendation-item">
+                    <div class="icon"></div>
+                    <div class="recommendation-content">
+                        <strong>Changement de fournisseur recommandé</strong>
+                        <p>Remplacer "Metalco" par "Acier Direct" pour la famille "Métaux" pourrait réduire vos coûts de 12% tout en maintenant la qualité.</p>
+                        <span class="recommendation-impact">Économie estimée : 58K€/an</span>
+                    </div>
+                </div>
+                <div class="recommendation-item">
+                    <div class="icon"></div>
+                    <div class="recommendation-content">
+                        <strong>Regroupement d'achats détecté</strong>
+                        <p>Consolidez vos achats de fournitures bureautiques chez un seul fournisseur pour obtenir une remise volume de 15%.</p>
+                        <span class="recommendation-impact">Économie estimée : 12K€/an</span>
+                    </div>
+                </div>
+                <div class="recommendation-item">
+                    <div class="icon"></div>
+                    <div class="recommendation-content">
+                        <strong>Ajustement quantité optimale</strong>
+                        <p>Commande composant B47 : augmentez la quantité de 500 à 750 unités pour bénéficier d'un palier tarifaire avantageux.</p>
+                        <span class="recommendation-impact">Économie estimée : 3.5K€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objectifs / Modules -->
+            <div class="objectives-section">
+                <h2> Objectifs & Modules Achats</h2>
+                <div class="objectives-grid">
+
+                    <button class="objective-card obj-depenses" data-target="view-depenses">
+                        <div class="objective-icon"></div>
+                        <h3>Analyse des Dépenses</h3>
+                        <p>Suivi et optimisation des coûts d'approvisionnement par catégorie et fournisseur.</p>
+                        <div class="objective-progress">
+                            <div class="objective-progress-bar" style="width: 85%"></div>
+                        </div>
+                        <small style="color:#666;margin-top:0.5rem;display:block;">Progression : 85%</small>
+                    </button>
+
+                    <button class="objective-card obj-fournisseurs" data-target="view-fournisseurs">
+                        <div class="objective-icon"></div>
+                        <h3>Gestion & Scoring Fournisseurs</h3>
+                        <p>Évaluation, notation et suivi de performance des fournisseurs.</p>
+                        <div class="objective-progress">
+                            <div class="objective-progress-bar" style="width: 72%"></div>
+                        </div>
+                        <small style="color:#666;margin-top:0.5rem;display:block;">Progression : 72%</small>
+                    </button>
+
+                    <button class="objective-card obj-offres" data-target="view-offres">
+                        <div class="objective-icon"></div>
+                        <h3>Appels d'Offres & Négociation</h3>
+                        <p>Création, comparaison et simulation de scénarios de négociation.</p>
+                        <div class="objective-progress">
+                            <div class="objective-progress-bar" style="width: 60%"></div>
+                        </div>
+                        <small style="color:#666;margin-top:0.5rem;display:block;">Progression : 60%</small>
+                    </button>
+
+                    <button class="objective-card obj-stocks" data-target="view-stocks">
+                        <div class="objective-icon"></div>
+                        <h3>Réapprovisionnement & Stocks</h3>
+                        <p>Gestion automatisée des niveaux de stock et prévisions de besoins.</p>
+                        <div class="objective-progress">
+                            <div class="objective-progress-bar" style="width: 90%"></div>
+                        </div>
+                        <small style="color:#666;margin-top:0.5rem;display:block;">Progression : 90%</small>
+                    </button>
+
+                    <button class="objective-card obj-contrats" data-target="view-contrats">
+                        <div class="objective-icon"></div>
+                        <h3>Contrats & Conformité</h3>
+                        <p>Suivi des contrats, échéances, risques et conformité fournisseurs.</p>
+                        <div class="objective-progress">
+                            <div class="objective-progress-bar" style="width: 78%"></div>
+                        </div>
+                        <small style="color:#666;margin-top:0.5rem;display:block;">Progression : 78%</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Risques -->
+            <div class="risks-section">
+                <h2> Risques Identifiés</h2>
+                <div class="alert-item alert-critical">
+                    <strong>Dépendance fournisseur unique</strong>
+                    <p>80% des composants électroniques proviennent d'un seul fournisseur. Risque de rupture élevé.</p>
+                </div>
+                <div class="alert-item alert-warning">
+                    <strong>Volatilité prix matières premières</strong>
+                    <p>Prix de l'acier en hausse de 18% sur les 3 derniers mois. Impact sur la rentabilité.</p>
+                </div>
+                <div class="alert-item alert-info">
+                    <strong>Retards de livraison occasionnels</strong>
+                    <p>3 fournisseurs ont dépassé le délai convenu ce mois (impact mineur sur production).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             VUE 1 : ANALYSE DES DÉPENSES
+        ========================================================= -->
+        <div id="view-depenses" class="view-section hidden">
+            <button class="btn-back" onclick="showView('view-accueil')">← Retour au module Achats</button>
+
+            <div class="page-header">
+                <h1> Analyse des Dépenses</h1>
+                <div class="breadcrumb">
+                    Module Achats / Analyse des Dépenses
+                </div>
+            </div>
+
+            <!-- Actions du jour -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Actions du Jour</h2>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item urgent">
+                        <strong>URGENT - Validation facture Fournisseur Metalco</strong>
+                        <p>Facture n°FA-2024-1547 : 125,000 DA • Échéance : Aujourd'hui</p>
+                    </li>
+                    <li class="task-item normal">
+                        <strong>Révision budget catégorie "Composants électroniques"</strong>
+                        <p>Dépassement de 8% détecté ce mois • Action recommandée : réallocation</p>
+                    </li>
+                    <li class="task-item info">
+                        <strong>Rapport mensuel des économies à générer</strong>
+                        <p>Date limite : Vendredi • Économies cumulées : 3.5M DA</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Indicateurs -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Indicateurs de Performance</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Dépenses Totales (Mois)</h3>
+                        <div class="value">485K DA</div>
+                        <div class="trend">↓ -5.2% vs mois dernier</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Économies Réalisées</h3>
+                        <div class="value">3.5M DA</div>
+                        <div class="trend">↑ +12% ce mois</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Taux d'Optimisation</h3>
+                        <div class="value">7.2%</div>
+                        <div class="trend">↑ +1.8 points</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Budget Restant</h3>
+                        <div class="value">215K DA</div>
+                        <div class="trend" style="color:#dc2626;"> 44% du budget</div>
+                    </div>
+                </div>
+
+                <div class="chart-container chart-small">
+    <h3>Répartition des Dépenses par Catégorie</h3>
+    <canvas id="chartCategories" height="60"></canvas>
+</div>
+
+                <div class="chart-container">
+                    <h3>Évolution des Dépenses (6 derniers mois)</h3>
+                    <canvas id="chartEvolution" height="80"></canvas>
+                </div>
+
+                <h3 style="color:#1e3a8a;margin:2rem 0 1rem;">Top 5 Fournisseurs par Volume</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fournisseur</th>
+                            <th>Catégorie</th>
+                            <th>Dépenses (mois)</th>
+                            <th>% du Total</th>
+                            <th>Évolution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Metalco</strong></td>
+                            <td>Métaux & Acier</td>
+                            <td>145,000 DA</td>
+                            <td>29.9%</td>
+                            <td style="color:#dc2626;">↑ +15%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plastitech</strong></td>
+                            <td>Plastiques</td>
+                            <td>98,500 DA</td>
+                            <td>20.3%</td>
+                            <td style="color:#059669;">↓ -3%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ElectroSupply</strong></td>
+                            <td>Composants électroniques</td>
+                            <td>87,200 DA</td>
+                            <td>18.0%</td>
+                            <td style="color:#dc2626;">↑ +8%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PackPro</strong></td>
+                            <td>Emballages</td>
+                            <td>72,000 DA</td>
+                            <td>14.8%</td>
+                            <td style="color:#059669;">↓ -2%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OfficePlus</strong></td>
+                            <td>Fournitures bureau</td>
+                            <td>42,300 DA</td>
+                            <td>8.7%</td>
+                            <td style="color:#64748b;">→ 0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recommandations IA -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Recommandations Automatiques</h2>
+                    <span class="ai-badge">INTELLIGENCE ARTIFICIELLE</span>
+                </div>
+                <div class="recommendation-box">
+                    <h4> Recommandation #1 : Changement de Fournisseur</h4>
+                    <p>Remplacer <strong>Metalco</strong> par <strong>Acier Direct</strong> pour les métaux pourrait réduire vos coûts de <strong>12%</strong>.</p>
+                    <span class="recommendation-impact">Économie estimée : 58,000 DA/an</span>
+                </div>
+                <div class="recommendation-box">
+                    <h4> Recommandation #2 : Regroupement d'Achats</h4>
+                    <p>Consolidez vos achats de fournitures bureautiques chez un seul fournisseur pour une remise de <strong>15%</strong>.</p>
+                    <span class="recommendation-impact">Économie estimée : 12,500 DA/an</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             VUE 2 : GESTION & SCORING FOURNISSEURS
+        ========================================================= -->
+        <div id="view-fournisseurs" class="view-section hidden">
+            <button class="btn-back" onclick="showView('view-accueil')">← Retour au module Achats</button>
+
+            <div class="page-header">
+                <h1> Gestion & Scoring Fournisseurs</h1>
+                <div class="breadcrumb">
+                    Module Achats / Gestion & Scoring Fournisseurs
+                </div>
+            </div>
+
+            <!-- Actions du jour -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Actions du Jour</h2>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item urgent">
+                        <strong>URGENT - Fournisseur en alerte qualité</strong>
+                        <p>Tecno Supply : 3 non-conformités ce mois • Audit qualité recommandé</p>
+                    </li>
+                    <li class="task-item normal">
+                        <strong>Évaluation trimestrielle fournisseur Metalco</strong>
+                        <p>Score en baisse de 88% à 82% • Entretien de révision planifié</p>
+                    </li>
+                    <li class="task-item info">
+                        <strong>Nouveau fournisseur à évaluer</strong>
+                        <p>Acier Direct : Proposition reçue • Scoring initial à effectuer</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Profils fournisseurs -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Profils & Scores Fournisseurs</h2>
+                    <span class="ai-badge">SCORING IA</span>
+                </div>
+
+                <div class="fournisseur-grid">
+                    <div class="fournisseur-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div class="fournisseur-name">Metalco</div>
+                            <div class="contrat-status status-actif">82/100</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Catégorie</span><span class="info-value">Métaux & Acier</span></div>
+                        <div class="info-line"><span class="info-label">Qualité</span><span class="info-value" style="color:#f59e0b;">78%</span></div>
+                        <div class="info-line"><span class="info-label">Délai moyen</span><span class="info-value">9.2 jours</span></div>
+                        <div class="info-line"><span class="info-label">Prix</span><span class="info-value" style="color:#059669;">85%</span></div>
+                        <div class="info-line"><span class="info-label">Litiges (6 mois)</span><span class="info-value" style="color:#f59e0b;">4</span></div>
+                    </div>
+
+                    <div class="fournisseur-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div class="fournisseur-name">Plastitech</div>
+                            <div class="contrat-status status-actif">94/100</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Catégorie</span><span class="info-value">Plastiques</span></div>
+                        <div class="info-line"><span class="info-label">Qualité</span><span class="info-value" style="color:#059669;">96%</span></div>
+                        <div class="info-line"><span class="info-label">Délai moyen</span><span class="info-value">6.5 jours</span></div>
+                        <div class="info-line"><span class="info-label">Prix</span><span class="info-value" style="color:#059669;">92%</span></div>
+                        <div class="info-line"><span class="info-label">Litiges (6 mois)</span><span class="info-value" style="color:#059669;">0</span></div>
+                    </div>
+
+                    <div class="fournisseur-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div class="fournisseur-name">Tecno Supply</div>
+                            <div class="contrat-status status-expire-soon">68/100</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Catégorie</span><span class="info-value">Composants électroniques</span></div>
+                        <div class="info-line"><span class="info-label">Qualité</span><span class="info-value" style="color:#dc2626;">62%</span></div>
+                        <div class="info-line"><span class="info-label">Délai moyen</span><span class="info-value" style="color:#dc2626;">12.8 jours</span></div>
+                        <div class="info-line"><span class="info-label">Litiges (6 mois)</span><span class="info-value" style="color:#dc2626;">7</span></div>
+                    </div>
+
+                    <div class="fournisseur-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div class="fournisseur-name">PackPro</div>
+                            <div class="contrat-status status-actif">91/100</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Catégorie</span><span class="info-value">Emballages</span></div>
+                        <div class="info-line"><span class="info-label">Qualité</span><span class="info-value" style="color:#059669;">93%</span></div>
+                        <div class="info-line"><span class="info-label">Prix</span><span class="info-value" style="color:#059669;">89%</span></div>
+                    </div>
+                </div>
+
+               <div class="chart-container chart-small">
+    <h3>Comparaison Performance Fournisseurs</h3>
+    <canvas id="radarChart" height="100"></canvas>
+</div>
+
+            </div>
+        </div>
+
+        <!-- ========================================================
+             VUE 3 : APPELS D'OFFRES & NÉGOCIATION
+        ========================================================= -->
+        <div id="view-offres" class="view-section hidden">
+            <button class="btn-back" onclick="showView('view-accueil')">← Retour au module Achats</button>
+
+            <div class="page-header">
+                <h1>Appels d'Offres & Négociation</h1>
+                <div class="breadcrumb">
+                    Module Achats / Appels d'Offres & Négociation
+                </div>
+            </div>
+
+            <!-- Actions du jour -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Actions du Jour</h2>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item urgent">
+                        <strong>URGENT - Clôture AO Composants électroniques</strong>
+                        <p>Date limite : Aujourd'hui 17h00 • 3 offres reçues • Évaluation en attente</p>
+                    </li>
+                    <li class="task-item normal">
+                        <strong>Négociation prix avec Metalco</strong>
+                        <p>Réunion demain 10h00 • Objectif : réduction 8% sur acier</p>
+                    </li>
+                    <li class="task-item info">
+                        <strong>Lancement AO Emballages Q1 2025</strong>
+                        <p>Date de publication : Vendredi • Besoin estimé : 150,000 unités</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- AO en cours + tableau comparatif -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Appels d'Offres en Cours</h2>
+                </div>
+
+                <div class="ao-grid">
+                    <div class="ao-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;">
+                            <div class="ao-title">AO-2024-047</div>
+                            <div class="contrat-status status-expire-soon">En évaluation</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Objet</span><span class="info-value">Composants électroniques</span></div>
+                        <div class="info-line"><span class="info-label">Clôture</span><span class="info-value" style="color:#dc2626;">29/11/2024</span></div>
+                        <div class="info-line"><span class="info-label">Offres reçues</span><span class="info-value">3</span></div>
+                        <div class="info-line"><span class="info-label">Budget</span><span class="info-value">95,000 DA</span></div>
+
+                        <div style="margin-top:1rem;">
+                            <strong style="color:#1e3a8a;">Offres :</strong>
+                            <div class="data-table" style="border-radius:8px;margin-top:.5rem;">
+                                <div style="padding:0.5rem;background:#d1fae5;border-radius:6px;margin-bottom:0.3rem;display:flex;justify-content:space-between;">
+                                    <span> ElectroPro</span><span style="color:#059669;font-weight:600;">89,500 DA</span>
+                                </div>
+                                <div style="padding:0.5rem;background:#f8fafc;border-radius:6px;margin-bottom:0.3rem;display:flex;justify-content:space-between;">
+                                    <span>Tecno Supply</span><span>92,000 DA</span>
+                                </div>
+                                <div style="padding:0.5rem;background:#f8fafc;border-radius:6px;display:flex;justify-content:space-between;">
+                                    <span>CompTech</span><span>96,800 DA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ao-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;">
+                            <div class="ao-title">AO-2024-045</div>
+                            <div class="contrat-status status-actif">En cours</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Objet</span><span class="info-value">Matières plastiques</span></div>
+                        <div class="info-line"><span class="info-label">Clôture</span><span class="info-value">10/12/2024</span></div>
+                        <div class="info-line"><span class="info-label">Offres reçues</span><span class="info-value">1</span></div>
+                        <div class="info-line"><span class="info-label">Budget</span><span class="info-value">120,000 DA</span></div>
+                    </div>
+                </div>
+
+                <h3 style="color:#1e3a8a;margin:2rem 0 1rem;">Comparaison détaillée AO-2024-047</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fournisseur</th>
+                            <th>Prix Total</th>
+                            <th>Délai</th>
+                            <th>Paiement</th>
+                            <th>Garantie</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background:#d1fae5;">
+                            <td><strong> ElectroPro</strong></td>
+                            <td><strong style="color:#059669;">89,500 DA</strong></td>
+                            <td>7 jours</td>
+                            <td>30j net</td>
+                            <td>24 mois</td>
+                            <td><strong style="color:#059669;">92/100</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tecno Supply</strong></td>
+                            <td>92,000 DA</td>
+                            <td>10 jours</td>
+                            <td>45j net</td>
+                            <td>12 mois</td>
+                            <td>75/100</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CompTech</strong></td>
+                            <td>96,800 DA</td>
+                            <td>5 jours</td>
+                            <td>60j net</td>
+                            <td>36 mois</td>
+                            <td>82/100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             VUE 4 : RÉAPPROVISIONNEMENT & STOCKS
+        ========================================================= -->
+        <div id="view-stocks" class="view-section hidden">
+            <button class="btn-back" onclick="showView('view-accueil')">← Retour au module Achats</button>
+
+            <div class="page-header">
+                <h1> Réapprovisionnement & Stocks</h1>
+                <div class="breadcrumb">
+                    Module Achats / Réapprovisionnement & Stocks
+                </div>
+            </div>
+
+            <!-- Actions du jour -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Actions du Jour</h2>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item urgent">
+                        <strong>URGENT - Rupture de stock imminente</strong>
+                        <p>Composants A23 : niveau critique (30%) • Commande urgente recommandée : 500 unités</p>
+                    </li>
+                    <li class="task-item urgent">
+                        <strong>URGENT - Seuil d'alerte atteint</strong>
+                        <p>Matière plastique B12 : seuil minimum atteint (35%) • Délai fournisseur : 7 jours</p>
+                    </li>
+                    <li class="task-item normal">
+                        <strong>Commande préventive recommandée</strong>
+                        <p>Emballages C45 : niveau orange (52%) • Commande préventive recommandée</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Indicateurs stocks -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Indicateurs Globaux</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box"><h3>Stock Global Optimal</h3><div class="value">94%</div><div class="trend">↑ +2%</div></div>
+                    <div class="stat-box"><h3>Valeur Totale Stock</h3><div class="value">1.85M DA</div><div class="trend">→ Stable</div></div>
+                    <div class="stat-box"><h3>Articles en Rupture</h3><div class="value">0</div><div class="trend" style="color:#059669;">✓ Aucune rupture</div></div>
+                    <div class="stat-box"><h3>Délai Moyen Réappro</h3><div class="value">8.5j</div><div class="trend">↓ -1.2j</div></div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Évolution des Niveaux de Stock (30 jours)</h3>
+                    <canvas id="chartStock" height="80"></canvas>
+                </div>
+            </div>
+
+            <!-- État des stocks -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> État des Stocks par Article</h2>
+                    <span class="ai-badge">SUIVI EN TEMPS RÉEL</span>
+                </div>
+                <div style="margin-bottom:1rem;font-size:0.9rem;">
+                    <strong>Légende :</strong>
+                    <span style="margin-left:1rem;color:#dc2626;">🔴 Critique (&lt; 40%)</span>
+                    <span style="margin-left:1rem;color:#f59e0b;">🟠 Vigilance (40-60%)</span>
+                    <span style="margin-left:1rem;color:#059669;">🟢 Optimal (&gt; 60%)</span>
+                </div>
+
+                <div class="stock-grid">
+                    <div class="stock-item" style="border-left:4px solid #dc2626;background:#fef2f2;">
+                        <div class="stock-name">Composants électroniques A23</div>
+                        <div class="stock-level" style="color:#dc2626;">30%</div>
+                        <div>450 / 1500 unités</div>
+                        <div>
+                            <div class="progress-bar"><div class="progress-fill fill-critical" style="width:30%"></div></div>
+                        </div>
+                        <div style="font-size:0.85rem;color:#dc2626;">3 jours restants</div>
+                        <button class="btn-order" onclick="alert('Commande urgente générée : 500 unités de A23')">Commander</button>
+                    </div>
+
+                    <div class="stock-item" style="border-left:4px solid #f59e0b;background:#fffbeb;">
+                        <div class="stock-name">Matière plastique B12</div>
+                        <div class="stock-level" style="color:#f59e0b;">35%</div>
+                        <div>875 / 2500 kg</div>
+                        <div>
+                            <div class="progress-bar"><div class="progress-fill fill-warning" style="width:35%"></div></div>
+                        </div>
+                        <div style="font-size:0.85rem;color:#f59e0b;">5 jours restants</div>
+                        <button class="btn-order" onclick="alert('Commande urgente générée : 1000 kg de B12')">Commander</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             VUE 5 : CONTRATS & CONFORMITÉ
+        ========================================================= -->
+        <div id="view-contrats" class="view-section hidden">
+            <button class="btn-back" onclick="showView('view-accueil')">← Retour au module Achats</button>
+
+            <div class="page-header">
+                <h1> Contrats & Conformité</h1>
+                <div class="breadcrumb">
+                    Module Achats / Contrats & Conformité
+                </div>
+            </div>
+
+            <!-- Actions du jour -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Actions du Jour</h2>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item urgent">
+                        <strong>URGENT - Renouvellement contrat "Acier Premium"</strong>
+                        <p>Échéance : 30/11/2024 • Montant : 145,000 DA/mois • Validation DG requise</p>
+                    </li>
+                    <li class="task-item normal">
+                        <strong>Révision contrat Plastitech</strong>
+                        <p>Échéance : 15/12/2024 • Opportunité : Négocier remise +3%</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Indicateurs contrats -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Indicateurs Globaux</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box"><h3>Contrats Actifs</h3><div class="value">23</div><div class="trend">→ Stable</div></div>
+                    <div class="stat-box"><h3>Valeur Totale Engagée</h3><div class="value">2.8M DA</div><div class="trend">↑ +12% / N-1</div></div>
+                    <div class="stat-box"><h3>Échéances &lt; 30 jours</h3><div class="value">3</div><div class="trend" style="color:#f59e0b;">⚠️ À traiter</div></div>
+                    <div class="stat-box"><h3>Taux de Conformité</h3><div class="value">96%</div><div class="trend">↑ +2 pts</div></div>
+                </div>
+
+                <div class="chart-container chart-small">
+    <h3>Répartition des Contrats par Valeur</h3>
+    <canvas id="chartContrats" height="60"></canvas>
+</div>
+
+            </div>
+
+            <!-- Contrats en cours (simplifié) -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Contrats en Cours</h2>
+                </div>
+
+                <div class="contrats-grid">
+                    <div class="contrat-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;">
+                            <div class="contrat-title">Contrat Metalco</div>
+                            <div class="contrat-status status-expire-soon">Expire bientôt</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Référence</span><span class="info-value">CTR-2023-015</span></div>
+                        <div class="info-line"><span class="info-label">Objet</span><span class="info-value">Fourniture acier inox</span></div>
+                        <div class="info-line"><span class="info-label">Fin</span><span class="info-value" style="color:#dc2626;">30/11/2024</span></div>
+                        <div class="info-line"><span class="info-label">Valeur totale</span><span class="info-value">1,740,000 DA</span></div>
+                    </div>
+
+                    <div class="contrat-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;">
+                            <div class="contrat-title">Contrat Plastitech</div>
+                            <div class="contrat-status status-actif">Actif</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Référence</span><span class="info-value">CTR-2024-008</span></div>
+                        <div class="info-line"><span class="info-label">Objet</span><span class="info-value">Matières plastiques</span></div>
+                        <div class="info-line"><span class="info-label">Fin</span><span class="info-value">15/12/2025</span></div>
+                        <div class="info-line"><span class="info-label">Valeur totale</span><span class="info-value">1,773,000 DA</span></div>
+                    </div>
+
+                    <div class="contrat-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;">
+                            <div class="contrat-title">Contrat ElectroPro</div>
+                            <div class="contrat-status status-actif">Actif</div>
+                        </div>
+                        <div class="info-line"><span class="info-label">Référence</span><span class="info-value">CTR-2024-011</span></div>
+                        <div class="info-line"><span class="info-label">Objet</span><span class="info-value">Composants électroniques</span></div>
+                        <div class="info-line"><span class="info-label">Fin</span><span class="info-value">31/08/2025</span></div>
+                        <div class="info-line"><span class="info-label">Valeur totale</span><span class="info-value">1,074,000 DA</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========= SCRIPTS ========= -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        function logout() {
+            window.location.href = 'index.html';
+        }
+
+        // Gestion des vues (SPA très simple)
+        function showView(id) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Clic sur les cartes d'objectifs
+        document.querySelectorAll('.objective-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                if (target) showView(target);
+            });
+        });
+
+        // ===== CHARTS =====
+        // Dépenses par catégorie
+        const ctxCat = document.getElementById('chartCategories');
+        if (ctxCat) {
+            new Chart(ctxCat, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Métaux & Acier', 'Plastiques', 'Composants électroniques', 'Emballages', 'Fournitures', 'Autres'],
+                    datasets: [{
+                        data: [145, 98.5, 87.2, 72, 42.3, 40],
+                        backgroundColor: ['#1e3a8a','#3b82f6','#60a5fa','#93c5fd','#dbeafe','#e2e8f0']
+                    }]
+                },
+                options: { responsive:true, maintainAspectRatio:true, plugins:{ legend:{ position:'right' } } }
+            });
+        }
+
+        // Évolution des dépenses
+        const ctxEvo = document.getElementById('chartEvolution');
+        if (ctxEvo) {
+            new Chart(ctxEvo, {
+                type: 'line',
+                data: {
+                    labels: ['Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre'],
+                    datasets: [{
+                        label: 'Dépenses (K DA)',
+                        data: [520, 495, 510, 478, 512, 485],
+                        borderColor: '#1e3a8a',
+                        backgroundColor: 'rgba(30,58,138,0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },{
+                        label: 'Budget Prévisionnel',
+                        data: [500, 500, 500, 500, 500, 500],
+                        borderColor: '#dc2626',
+                        borderDash: [5,5],
+                        fill: false
+                    }]
+                },
+                options: { responsive:true, maintainAspectRatio:true, scales:{ y:{ beginAtZero:false, min:400 } } }
+            });
+        }
+
+        // Radar fournisseurs
+        const ctxRadar = document.getElementById('radarChart');
+        if (ctxRadar) {
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Qualité', 'Délai', 'Prix', 'Fiabilité', 'Service'],
+                    datasets: [
+                        { label:'Metalco', data:[78,75,85,88,80], borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,0.2)' },
+                        { label:'Plastitech', data:[96,92,92,95,94], borderColor:'#059669', backgroundColor:'rgba(5,150,105,0.2)' },
+                        { label:'Tecno Supply', data:[62,58,75,65,68], borderColor:'#dc2626', backgroundColor:'rgba(220,38,38,0.2)' },
+                        { label:'PackPro', data:[93,88,89,92,90], borderColor:'#8b5cf6', backgroundColor:'rgba(139,92,246,0.2)' }
+                    ]
+                },
+                options: { responsive:true, maintainAspectRatio:true, scales:{ r:{ beginAtZero:true, max:100 } } }
+            });
+        }
+
+        // Stock chart
+        const ctxStock = document.getElementById('chartStock');
+        if (ctxStock) {
+            new Chart(ctxStock, {
+                type: 'line',
+                data: {
+                    labels: ['J-30','J-25','J-20','J-15','J-10','J-5',"Aujourd'hui"],
+                    datasets: [
+                        { label:'Composants A23 (%)', data:[85,78,70,62,48,38,30], borderColor:'#dc2626', backgroundColor:'rgba(220,38,38,0.1)', tension:0.4 },
+                        { label:'Plastique B12 (%)', data:[75,72,68,58,52,42,35], borderColor:'#f59e0b', backgroundColor:'rgba(245,158,11,0.1)', tension:0.4 },
+                        { label:'Acier D78 (%)', data:[88,87,85,84,83,81,80], borderColor:'#059669', backgroundColor:'rgba(5,150,105,0.1)', tension:0.4 }
+                    ]
+                },
+                options: {
+                    responsive:true,
+                    maintainAspectRatio:true,
+                    scales:{ y:{ beginAtZero:true, max:100, title:{ display:true, text:'Niveau de stock (%)' } } }
+                }
+            });
+        }
+
+        // Contrats chart
+        const ctxContrats = document.getElementById('chartContrats');
+        if (ctxContrats) {
+            new Chart(ctxContrats, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Métaux (Metalco)',
+                        'Plastiques (Plastitech)',
+                        'Électronique (ElectroPro)',
+                        'Emballages (PackPro)',
+                        'Fournitures (OfficePlus)',
+                        'Autres'
+                    ],
+                    datasets: [{
+                        data: [1740, 1773, 1074, 864, 508, 450],
+                        backgroundColor: ['#1e3a8a','#3b82f6','#60a5fa','#93c5fd','#dbeafe','#e2e8f0']
+                    }]
+                },
+                options: {
+                    responsive:true,
+                    maintainAspectRatio:true,
+                    plugins:{
+                        legend:{ position:'right' },
+                        tooltip:{
+                            callbacks:{
+                                label:function(context){
+                                    let label = context.label || '';
+                                    if(label) label += ': ';
+                                    label += context.parsed + ' K DA';
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

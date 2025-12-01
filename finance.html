@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManagerTec - Module Finance/DAF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1e3a8a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #64748b;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: #1e3a8a;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .objective-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 4px solid #1e3a8a;
+        }
+
+        .objective-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .objective-card h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .objective-card p {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .objective-card .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status.excellent {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status.good {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .status.warning {
+            background: #fed7aa;
+            color: #ea580c;
+        }
+
+        .status.critical {
+            background: #fecaca;
+            color: #dc2626;
+        }
+
+        /* Alert Section */
+        .alert-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-section h2 {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-item {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .alert-item.critical {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+        }
+
+        .alert-item.warning {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .alert-item.info {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .alert-icon {
+            font-size: 1.5rem;
+        }
+
+        .alert-content h4 {
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-content p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Recommendations */
+        .recommendations-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .recommendations-section h2 {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendation-item {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #059669;
+        }
+
+        .recommendation-item h4 {
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-item .impact {
+            font-size: 0.85rem;
+            color: #059669;
+            font-weight: 600;
+        }
+
+        /* KPI Section */
+        .kpi-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-card h3 {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-trend {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .kpi-trend.positive {
+            color: #059669;
+        }
+
+        .kpi-trend.negative {
+            color: #dc2626;
+        }
+
+        .kpi-trend.neutral {
+            color: #64748b;
+        }
+
+        /* Detail Page Styles */
+        .detail-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .detail-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-header p {
+            opacity: 0.9;
+        }
+
+        .section-title {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h4 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: #1e3a8a;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Charts */
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .chart-container h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 350px;
+        }
+
+        /* Simulation Section */
+        .simulation-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .simulation-section h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .simulation-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .control-group input,
+        .control-group select {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: #1e3a8a;
+        }
+
+        .btn-primary {
+            background: #1e3a8a;
+            color: white;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .simulation-result {
+            display: none;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .simulation-result.active {
+            display: block;
+        }
+
+        .simulation-result h4 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .result-item .label {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-item .value {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Reference Section */
+        .reference-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .reference-section h3 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reference-item {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .reference-item h4 {
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .reference-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .data-table tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid,
+            .kpi-section,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .simulation-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dashboard Finance -->
+    <div class="page active" id="financeDashboard">
+        <nav>
+            <div class="logo">
+            <img src="img/managertec.png" alt="ManagerTec Logo">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+             <li><a href="accueil.html">Accueil global </a></li>
+            <li><a href="javascript:history.back()">Retour</a></li>
+        </ul>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h1> Finance / DAF</h1>
+                <p>Gestion financière et aide à la décision</p>
+            </div>
+
+            <!-- KPI Section -->
+            <div class="kpi-section">
+                <div class="kpi-card">
+                    <h3>Trésorerie Actuelle</h3>
+                    <div class="kpi-value">120M DA</div>
+                    <div class="kpi-trend positive">+5.2% ce mois</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Rentabilité Nette</h3>
+                    <div class="kpi-value">15.3%</div>
+                    <div class="kpi-trend positive">+1.8% vs N-1</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Ratio de Liquidité</h3>
+                    <div class="kpi-value">1.8</div>
+                    <div class="kpi-trend positive">Zone confortable</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Total Économies</h3>
+                    <div class="kpi-value">24.5M DA</div>
+                    <div class="kpi-trend positive">+12% ce trimestre</div>
+                </div>
+            </div>
+
+            <!-- Objectifs -->
+            <h2 class="section-title">Objectifs du Module</h2>
+            <div class="cards-grid">
+                <div class="objective-card" onclick="showPage('couts')">
+                    <h3>Optimisation des Coûts & Rentabilité</h3>
+                    <p>Analyse détaillée des coûts opérationnels par service et amélioration des marges de rentabilité</p>
+                    <span class="status excellent">Performance: 92%</span>
+                </div>
+
+                <div class="objective-card" onclick="showPage('tresorerie')">
+                    <h3>Gestion & Prévision de Trésorerie</h3>
+                    <p>Suivi en temps réel et prévisions des flux de trésorerie sur 12 mois</p>
+                    <span class="status good">Stabilité: Bonne</span>
+                </div>
+
+                <div class="objective-card" onclick="showPage('investissements')">
+                    <h3>Analyse des Investissements</h3>
+                    <p>Évaluation VAN, TRI et simulation de scénarios d'investissement</p>
+                    <span class="status good">5 projets en cours</span>
+                </div>
+
+                <div class="objective-card" onclick="showPage('comptabilite')">
+                    <h3>Comptabilité Générale & Analytique</h3>
+                    <p>Synthèse des écritures comptables et analyse par centre de coût</p>
+                    <span class="status excellent">À jour</span>
+                </div>
+
+                <div class="objective-card" onclick="showPage('ratios')">
+                    <h3>Ratios Financiers & KPIs</h3>
+                    <p>Tableau de bord des indicateurs financiers clés et radar de santé globale</p>
+                    <span class="status excellent">Santé: 87%</span>
+                </div>
+            </div>
+
+            <!-- Alertes -->
+            <div class="alert-section">
+                <h2>Alertes Actives</h2>
+                <div class="alert-item critical">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h4>Trésorerie tendue prévue dans 45 jours</h4>
+                        <p>Projection: 85M DA - En dessous du seuil de sécurité (100M DA)</p>
+                    </div>
+                </div>
+                <div class="alert-item warning">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h4>Dépassement budget service Production</h4>
+                        <p>Budget consommé: 108% - Dépassement de 2.4M DA</p>
+                    </div>
+                </div>
+                <div class="alert-item info">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h4>Opportunité de placement</h4>
+                        <p>Excédent de trésorerie disponible pour placement court terme</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommandations IA -->
+            <div class="recommendations-section">
+                <h2>Recommandations Automatiques IA</h2>
+                <div class="recommendation-item">
+                    <h4>Renégocier la dette à court terme</h4>
+                    <p>Étalement des échéances sur 6 mois pour lisser la trésorerie</p>
+                    <span class="impact">Impact estimé: +15M DA de disponibilité</span>
+                </div>
+                <div class="recommendation-item">
+                    <h4>Réduire les coûts logistiques</h4>
+                    <p>Optimisation des circuits de distribution identifiée</p>
+                    <span class="impact">Économie potentielle: 1.8M DA/mois</span>
+                </div>
+                <div class="recommendation-item">
+                    <h4>Prioriser le Projet B sur le Projet A</h4>
+                    <p>TRI supérieur (18.5% vs 14.2%) et payback plus court (2.3 ans vs 3.8 ans)</p>
+                    <span class="impact">Meilleure rentabilité à court terme</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Coûts & Rentabilité -->
+    <div class="page" id="couts">
+        <nav>
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBvbHlnb24gcG9pbnRzPSI1MCw1IDE4LDI1IDE4LDc1IDUwLDk1IDgyLDc1IDgyLDI1IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIzNSIgeT0iNTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjI1IiBmaWxsPSJ3aGl0ZSIvPgogIDxyZWN0IHg9IjQ2IiB5PSI0NSIgd2lkdGg9IjgiIGhlaWdodD0iMzUiIGZpbGw9IndoaXRlIi8+CiAgPHJlY3QgeD0iNTciIHk9IjM1IiB3aWR0aD0iOCIgaGVpZ2h0PSI0NSIgZmlsbD0id2hpdGUiLz4KICA8cGF0aCBkPSJNMzAgNjAgTDQwIDQ1IEw1MCA1NSBMNjUgMzUiIHN0cm9rZT0iI2RiZWFmZSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjYwLDM1IDY1LDQwIDcwLDM1IiBmaWxsPSIjZGJlYWZlIi8+Cjwvc3ZnPg==" alt="ManagerTec">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+             <li><a href="accueil.html">Accueil global </a></li>
+            <li><a href="javascript:history.back()">Retour</a></li>
+        </ul>
+        </nav>
+
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a>
+                <span>/</span>
+                <span>Optimisation des Coûts & Rentabilité</span>
+            </div>
+
+            <div class="detail-header">
+                <h1>Optimisation des Coûts & Rentabilité</h1>
+                <p>Analyse détaillée des coûts opérationnels et marges de rentabilité par service</p>
+            </div>
+
+            <!-- Vue Quotidienne -->
+            <div class="alert-section">
+                <h2>Actions du Jour</h2>
+                <div class="alert-item info">
+                    <div class="alert-icon">✓</div>
+                    <div class="alert-content">
+                        <h4>Révision contrat fournisseur Metalco</h4>
+                        <p>Rendez-vous à 14h00 - Négociation réduction 8% sur acier</p>
+                    </div>
+                </div>
+                <div class="alert-item warning">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h4>Analyse dépassement budget Production</h4>
+                        <p>Réunion avec responsable production à 16h30</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Coûts -->
+            <h2 class="section-title">Indicateurs de Coûts</h2>
+            <div class="kpi-section">
+                <div class="kpi-card">
+                    <h3>Coûts Totaux Mensuels</h3>
+                    <div class="kpi-value">145M DA</div>
+                    <div class="kpi-trend positive">-3.2% vs mois dernier</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Rentabilité Nette</h3>
+                    <div class="kpi-value">15.3%</div>
+                    <div class="kpi-trend positive">+1.8 points vs N-1</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Marge Brute Moyenne</h3>
+                    <div class="kpi-value">38.5%</div>
+                    <div class="kpi-trend positive">+2.1 points</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Économies Ce Mois</h3>
+                    <div class="kpi-value">3.5M DA</div>
+                    <div class="kpi-trend positive">Objectif dépassé</div>
+                </div>
+            </div>
+
+            <!-- Répartition des Coûts -->
+            <div class="chart-container">
+                <h3>Répartition des Coûts par Service</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartCoutsServices"></canvas>
+                </div>
+            </div>
+
+            <!-- Analyse par Service -->
+            <h2 class="section-title">Analyse Détaillée par Service</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Service Achats</h4>
+                    <div class="info-row">
+                        <span class="info-label">Coûts mensuels</span>
+                        <span class="info-value">45M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Part du total</span>
+                        <span class="info-value">31%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution</span>
+                        <span class="info-value" style="color: #059669;">-5.2%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Économies réalisées</span>
+                        <span class="info-value">1.8M DA</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Service Production</h4>
+                    <div class="info-row">
+                        <span class="info-label">Coûts mensuels</span>
+                        <span class="info-value">52M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Part du total</span>
+                        <span class="info-value">36%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution</span>
+                        <span class="info-value" style="color: #dc2626;">+8%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Dépassement budget</span>
+                        <span class="info-value" style="color: #dc2626;">2.4M DA</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Service RH</h4>
+                    <div class="info-row">
+                        <span class="info-label">Coûts mensuels</span>
+                        <span class="info-value">28M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Part du total</span>
+                        <span class="info-value">19%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution</span>
+                        <span class="info-value" style="color: #64748b;">+1.5%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Budget restant</span>
+                        <span class="info-value">2.1M DA</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Service Commerce</h4>
+                    <div class="info-row">
+                        <span class="info-label">Coûts mensuels</span>
+                        <span class="info-value">20M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Part du total</span>
+                        <span class="info-value">14%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution</span>
+                        <span class="info-value" style="color: #059669;">-2.8%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">ROI Marketing</span>
+                        <span class="info-value">325%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation Réduction Coûts -->
+            <div class="simulation-section">
+                <h3>Simulation de Réduction des Coûts</h3>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label>Service concerné</label>
+                        <select id="serviceReduc">
+                            <option>Achats</option>
+                            <option>Production</option>
+                            <option>RH</option>
+                            <option>Commerce</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Réduction (%)</label>
+                        <input type="number" id="pctReduc" value="5" min="0" max="50">
+                    </div>
+                    <div class="control-group">
+                        <label>Durée (mois)</label>
+                        <input type="number" id="dureeReduc" value="12" min="1" max="36">
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="simulerReduction()">Lancer la Simulation</button>
+                
+                <div class="simulation-result" id="resultReduc">
+                    <h4>Résultats de la Simulation</h4>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="label">Économie Mensuelle</div>
+                            <div class="value" id="econMens">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Économie Annuelle</div>
+                            <div class="value" id="econAnn">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Impact sur Rentabilité</div>
+                            <div class="value" id="impactRent">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Nouveaux Coûts</div>
+                            <div class="value" id="nouveauxCouts">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Référentiel -->
+            <div class="reference-section">
+                <h3>Référentiel - Règles de Gestion des Coûts</h3>
+                <div class="reference-item">
+                    <h4>Seuils d'Alerte</h4>
+                    <p>Dépassement budget > 5% : Alerte automatique au responsable de service et DAF. Analyse obligatoire sous 48h.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Objectif de Rentabilité</h4>
+                    <p>Rentabilité nette cible : ≥ 15%. Toute baisse sous 12% déclenche un plan d'action immédiat.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Politique d'Économies</h4>
+                    <p>Objectif mensuel : 3M DA d'économies. Primes de performance si dépassement de 20%.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Trésorerie -->
+    <div class="page" id="tresorerie">
+        <nav>
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBvbHlnb24gcG9pbnRzPSI1MCw1IDE4LDI1IDE4LDc1IDUwLDk1IDgyLDc1IDgyLDI1IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIzNSIgeT0iNTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjI1IiBmaWxsPSJ3aGl0ZSIvPgogIDxyZWN0IHg9IjQ2IiB5PSI0NSIgd2lkdGg9IjgiIGhlaWdodD0iMzUiIGZpbGw9IndoaXRlIi8+CiAgPHJlY3QgeD0iNTciIHk9IjM1IiB3aWR0aD0iOCIgaGVpZ2h0PSI0NSIgZmlsbD0id2hpdGUiLz4KICA8cGF0aCBkPSJNMzAgNjAgTDQwIDQ1IEw1MCA1NSBMNjUgMzUiIHN0cm9rZT0iI2RiZWFmZSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjYwLDM1IDY1LDQwIDcwLDM1IiBmaWxsPSIjZGJlYWZlIi8+Cjwvc3ZnPg==" alt="ManagerTec">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+                <li><a href="#" onclick="alert('Retour à l\'accueil')">Accueil</a></li>
+                <li><a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a></li>
+                <li><a href="#" onclick="alert('Déconnexion')">Déconnexion</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a>
+                <span>/</span>
+                <span>Gestion & Prévision de Trésorerie</span>
+            </div>
+
+            <div class="detail-header">
+                <h1>Gestion & Prévision de Trésorerie</h1>
+                <p>Suivi en temps réel et prévisions des flux de trésorerie</p>
+            </div>
+
+            <!-- Actions du Jour -->
+            <div class="alert-section">
+                <h2>Opérations du Jour</h2>
+                <div class="alert-item critical">
+                    <div class="alert-icon">⚠</div>
+                    <div class="alert-content">
+                        <h4>Paiement fournisseur important</h4>
+                        <p>Fournisseur Metalco - 15M DA à payer aujourd'hui</p>
+                    </div>
+                </div>
+                <div class="alert-item info">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h4>Encaissement client prévu</h4>
+                        <p>Client ABC Industries - 22M DA attendus en fin de journée</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trésorerie Actuelle -->
+            <h2 class="section-title">Trésorerie Actuelle</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Détail de la Trésorerie</h4>
+                    <div class="info-row">
+                        <span class="info-label">Caisse</span>
+                        <span class="info-value">20M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Comptes bancaires</span>
+                        <span class="info-value">100M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Total Trésorerie</span>
+                        <span class="info-value" style="font-size: 1.2rem;">120M DA</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Variations Ce Mois</h4>
+                    <div class="info-row">
+                        <span class="info-label">Encaissements</span>
+                        <span class="info-value" style="color: #059669;">+280M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Décaissements</span>
+                        <span class="info-value" style="color: #dc2626;">-275M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Solde net</span>
+                        <span class="info-value" style="color: #059669;">+5M DA</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Indicateurs de Liquidité</h4>
+                    <div class="info-row">
+                        <span class="info-label">Ratio de liquidité</span>
+                        <span class="info-value">1.8</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Jours de couverture</span>
+                        <span class="info-value">45 jours</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Seuil de sécurité</span>
+                        <span class="info-value" style="color: #059669;">Respecté</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphique Prévision -->
+            <div class="chart-container">
+                <h3>Évolution Prévisionnelle de la Trésorerie (12 mois)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartTresorerie"></canvas>
+                </div>
+            </div>
+
+            <!-- Flux Mensuels -->
+            <div class="chart-container">
+                <h3>Flux Mensuels (Encaissements vs Décaissements)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartFlux"></canvas>
+                </div>
+            </div>
+
+            <!-- Prévisions Détaillées -->
+            <h2 class="section-title">Prévisions sur 4 Semaines</h2>
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Période</th>
+                            <th>Encaissements</th>
+                            <th>Décaissements</th>
+                            <th>Solde Net</th>
+                            <th>Trésorerie Finale</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Semaine 1</td>
+                            <td>58M DA</td>
+                            <td>60M DA</td>
+                            <td style="color: #dc2626;">-2M DA</td>
+                            <td>118M DA</td>
+                            <td><span class="status good">Confortable</span></td>
+                        </tr>
+                        <tr>
+                            <td>Semaine 2</td>
+                            <td>52M DA</td>
+                            <td>58M DA</td>
+                            <td style="color: #dc2626;">-6M DA</td>
+                            <td>112M DA</td>
+                            <td><span class="status good">Confortable</span></td>
+                        </tr>
+                        <tr>
+                            <td>Semaine 3</td>
+                            <td>75M DA</td>
+                            <td>62M DA</td>
+                            <td style="color: #059669;">+13M DA</td>
+                            <td>125M DA</td>
+                            <td><span class="status excellent">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td>Semaine 4</td>
+                            <td>68M DA</td>
+                            <td>58M DA</td>
+                            <td style="color: #059669;">+10M DA</td>
+                            <td>135M DA</td>
+                            <td><span class="status excellent">Excellent</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Simulation Trésorerie -->
+            <div class="simulation-section">
+                <h3>Simulation de Scénarios de Trésorerie</h3>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label>Nouveau décaissement (M DA)</label>
+                        <input type="number" id="decaissSimul" value="0" min="0" max="100">
+                    </div>
+                    <div class="control-group">
+                        <label>Délai de paiement (jours)</label>
+                        <input type="number" id="delaiSimul" value="30" min="0" max="180">
+                    </div>
+                    <div class="control-group">
+                        <label>Nouvel encaissement (M DA)</label>
+                        <input type="number" id="encaissSimul" value="0" min="0" max="100">
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="simulerTresorerie()">Simuler Impact</button>
+                
+                <div class="simulation-result" id="resultTreso">
+                    <h4>Impact sur la Trésorerie</h4>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="label">Trésorerie Actuelle</div>
+                            <div class="value">120M DA</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Trésorerie Projetée</div>
+                            <div class="value" id="tresoProj">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Variation</div>
+                            <div class="value" id="varTreso">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Statut</div>
+                            <div class="value" id="statutTreso">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Référentiel -->
+            <div class="reference-section">
+                <h3>Référentiel - Règles de Gestion de Trésorerie</h3>
+                <div class="reference-item">
+                    <h4>Seuil de Sécurité</h4>
+                    <p>Trésorerie minimale : 100M DA. Toute projection en dessous déclenche une alerte critique et un plan de mobilisation de liquidités.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Délais de Paiement</h4>
+                    <p>Fournisseurs : 60 jours net. Clients : 30 jours net. Pénalités de retard : 2% par mois.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Gestion des Excédents</h4>
+                    <p>Trésorerie > 150M DA : Placement automatique de 30% en produits court terme (duration < 6 mois).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Investissements -->
+    <div class="page" id="investissements">
+        <nav>
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBvbHlnb24gcG9pbnRzPSI1MCw1IDE4LDI1IDE4LDc1IDUwLDk1IDgyLDc1IDgyLDI1IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIzNSIgeT0iNTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjI1IiBmaWxsPSJ3aGl0ZSIvPgogIDxyZWN0IHg9IjQ2IiB5PSI0NSIgd2lkdGg9IjgiIGhlaWdodD0iMzUiIGZpbGw9IndoaXRlIi8+CiAgPHJlY3QgeD0iNTciIHk9IjM1IiB3aWR0aD0iOCIgaGVpZ2h0PSI0NSIgZmlsbD0id2hpdGUiLz4KICA8cGF0aCBkPSJNMzAgNjAgTDQwIDQ1IEw1MCA1NSBMNjUgMzUiIHN0cm9rZT0iI2RiZWFmZSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjYwLDM1IDY1LDQwIDcwLDM1IiBmaWxsPSIjZGJlYWZlIi8+Cjwvc3ZnPg==" alt="ManagerTec">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+                <li><a href="#" onclick="alert('Retour à l\'accueil')">Accueil</a></li>
+                <li><a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a></li>
+                <li><a href="#" onclick="alert('Déconnexion')">Déconnexion</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a>
+                <span>/</span>
+                <span>Analyse des Investissements</span>
+            </div>
+
+            <div class="detail-header">
+                <h1>Analyse des Investissements</h1>
+                <p>Évaluation VAN, TRI et simulation de scénarios d'investissement</p>
+            </div>
+
+            <!-- Projets en Cours -->
+            <h2 class="section-title">Projets d'Investissement en Cours</h2>
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Projet</th>
+                            <th>Montant</th>
+                            <th>VAN</th>
+                            <th>TRI</th>
+                            <th>Payback</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="showProjetDetail('A')" style="cursor: pointer;">
+                            <td>Projet A - Nouvelle ligne production</td>
+                            <td>85M DA</td>
+                            <td>+22.5M DA</td>
+                            <td>14.2%</td>
+                            <td>3.8 ans</td>
+                            <td><span class="status good">En évaluation</span></td>
+                            <td><button class="btn-secondary" onclick="event.stopPropagation(); showProjetDetail('A')">Détails</button></td>
+                        </tr>
+                        <tr onclick="showProjetDetail('B')" style="cursor: pointer;">
+                            <td>Projet B - Extension entrepôt</td>
+                            <td>45M DA</td>
+                            <td>+18.2M DA</td>
+                            <td>18.5%</td>
+                            <td>2.3 ans</td>
+                            <td><span class="status excellent">Prioritaire</span></td>
+                            <td><button class="btn-secondary" onclick="event.stopPropagation(); showProjetDetail('B')">Détails</button></td>
+                        </tr>
+                        <tr onclick="showProjetDetail('C')" style="cursor: pointer;">
+                            <td>Projet C - Système informatique</td>
+                            <td>32M DA</td>
+                            <td>+8.5M DA</td>
+                            <td>11.8%</td>
+                            <td>4.2 ans</td>
+                            <td><span class="status warning">En attente</span></td>
+                            <td><button class="btn-secondary" onclick="event.stopPropagation(); showProjetDetail('C')">Détails</button></td>
+                        </tr>
+                        <tr onclick="showProjetDetail('D')" style="cursor: pointer;">
+                            <td>Projet D - Flotte véhicules</td>
+                            <td>28M DA</td>
+                            <td>+5.2M DA</td>
+                            <td>9.5%</td>
+                            <td>5.1 ans</td>
+                            <td><span class="status warning">Reporté</span></td>
+                            <td><button class="btn-secondary" onclick="event.stopPropagation(); showProjetDetail('D')">Détails</button></td>
+                        </tr>
+                        <tr onclick="showProjetDetail('E')" style="cursor: pointer;">
+                            <td>Projet E - Panneaux solaires</td>
+                            <td>55M DA</td>
+                            <td>+15.8M DA</td>
+                            <td>13.2%</td>
+                            <td>4.5 ans</td>
+                            <td><span class="status good">En évaluation</span></td>
+                            <td><button class="btn-secondary" onclick="event.stopPropagation(); showProjetDetail('E')">Détails</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Comparaison Graphique -->
+            <div class="chart-container">
+                <h3>Comparaison VAN et TRI des Projets</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartInvestissements"></canvas>
+                </div>
+            </div>
+
+            <!-- Simulation Investissement -->
+            <div class="simulation-section">
+                <h3>Simulateur d'Investissement</h3>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label>Investissement initial (M DA)</label>
+                        <input type="number" id="investInit" value="50" min="1" max="500">
+                    </div>
+                    <div class="control-group">
+                        <label>Flux annuel moyen (M DA)</label>
+                        <input type="number" id="fluxAnn" value="15" min="0" max="200">
+                    </div>
+                    <div class="control-group">
+                        <label>Durée du projet (années)</label>
+                        <input type="number" id="dureeProj" value="5" min="1" max="20">
+                    </div>
+                    <div class="control-group">
+                        <label>Taux d'actualisation (%)</label>
+                        <input type="number" id="tauxActu" value="10" min="0" max="30" step="0.5">
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="calculerInvestissement()">Calculer VAN & TRI</button>
+                
+                <div class="simulation-result" id="resultInvest">
+                    <h4>Résultats de l'Analyse</h4>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="label">VAN (Valeur Actuelle Nette)</div>
+                            <div class="value" id="vanResult">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">TRI (Taux de Rentabilité Interne)</div>
+                            <div class="value" id="triResult">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Payback (Période de Retour)</div>
+                            <div class="value" id="paybackResult">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="label">Recommandation IA</div>
+                            <div class="value" id="recoInvest" style="font-size: 1rem;">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Référentiel -->
+            <div class="reference-section">
+                <h3>Référentiel - Critères d'Investissement</h3>
+                <div class="reference-item">
+                    <h4>Seuils de Décision</h4>
+                    <p>VAN > 0 : Projet acceptable. TRI > 12% : Projet rentable. Payback < 5 ans : Retour rapide privilégié.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Taux d'Actualisation</h4>
+                    <p>Taux standard : 10%. Ajusté selon le risque du projet (+2% à +5% pour projets à risque élevé).</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Budget Annuel Investissements</h4>
+                    <p>Enveloppe totale : 200M DA/an. Répartition : 60% production, 25% infrastructure, 15% IT/innovation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Comptabilité -->
+    <div class="page" id="comptabilite">
+        <nav>
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBvbHlnb24gcG9pbnRzPSI1MCw1IDE4LDI1IDE4LDc1IDUwLDk1IDgyLDc1IDgyLDI1IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIzNSIgeT0iNTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjI1IiBmaWxsPSJ3aGl0ZSIvPgogIDxyZWN0IHg9IjQ2IiB5PSI0NSIgd2lkdGg9IjgiIGhlaWdodD0iMzUiIGZpbGw9IndoaXRlIi8+CiAgPHJlY3QgeD0iNTciIHk9IjM1IiB3aWR0aD0iOCIgaGVpZ2h0PSI0NSIgZmlsbD0id2hpdGUiLz4KICA8cGF0aCBkPSJNMzAgNjAgTDQwIDQ1IEw1MCA1NSBMNjUgMzUiIHN0cm9rZT0iI2RiZWFmZSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjYwLDM1IDY1LDQwIDcwLDM1IiBmaWxsPSIjZGJlYWZlIi8+Cjwvc3ZnPg==" alt="ManagerTec">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+                <li><a href="#" onclick="alert('Retour à l\'accueil')">Accueil</a></li>
+                <li><a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a></li>
+                <li><a href="#" onclick="alert('Déconnexion')">Déconnexion</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a>
+                <span>/</span>
+                <span>Comptabilité Générale & Analytique</span>
+            </div>
+
+            <div class="detail-header">
+                <h1>Comptabilité Générale & Analytique</h1>
+                <p>Synthèse des écritures comptables et analyse par centre de coût</p>
+            </div>
+
+            <!-- Vue Quotidienne -->
+            <div class="alert-section">
+                <h2>Tâches Comptables du Jour</h2>
+                <div class="alert-item info">
+                    <div class="alert-icon">✓</div>
+                    <div class="alert-content">
+                        <h4>Clôture journalière</h4>
+                        <p>Validation des écritures de la journée - Deadline : 18h00</p>
+                    </div>
+                </div>
+                <div class="alert-item warning">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h4>Rapprochement bancaire</h4>
+                        <p>Rapprochement compte BNP à finaliser - 12 écritures en attente</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Synthèse Comptable -->
+            <h2 class="section-title">Synthèse Comptable du Mois</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Écritures Comptables</h4>
+                    <div class="info-row">
+                        <span class="info-label">Total écritures</span>
+                        <span class="info-value">1,247</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Validées</span>
+                        <span class="info-value" style="color: #059669;">1,198</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">En attente</span>
+                        <span class="info-value" style="color: #f59e0b;">49</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Taux de validation</span>
+                        <span class="info-value">96.1%</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Balance Générale</h4>
+                    <div class="info-row">
+                        <span class="info-label">Total Actif</span>
+                        <span class="info-value">850M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Total Passif</span>
+                        <span class="info-value">850M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Équilibre</span>
+                        <span class="info-value" style="color: #059669;">Parfait</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Résultat Comptable</h4>
+                    <div class="info-row">
+                        <span class="info-label">Produits</span>
+                        <span class="info-value">280M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Charges</span>
+                        <span class="info-value">237M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Résultat net</span>
+                        <span class="info-value" style="color: #059669;">+43M DA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comptabilité Analytique -->
+            <h2 class="section-title">Comptabilité Analytique - Analyse par Centre de Coût</h2>
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Centre de Coût</th>
+                            <th>Budget Alloué</th>
+                            <th>Dépenses Réelles</th>
+                            <th>Écart</th>
+                            <th>Taux Utilisation</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Production - Ligne A</td>
+                            <td>28M DA</td>
+                            <td>26.5M DA</td>
+                            <td style="color: #059669;">-1.5M DA</td>
+                            <td>94.6%</td>
+                            <td><span class="status excellent">Optimal</span></td>
+                        </tr>
+                        <tr>
+                            <td>Production - Ligne B</td>
+                            <td>24M DA</td>
+                            <td>26.4M DA</td>
+                            <td style="color: #dc2626;">+2.4M DA</td>
+                            <td>110%</td>
+                            <td><span class="status warning">Dépassement</span></td>
+                        </tr>
+                        <tr>
+                            <td>Achats - Matières Premières</td>
+                            <td>45M DA</td>
+                            <td>42.7M DA</td>
+                            <td style="color: #059669;">-2.3M DA</td>
+                            <td>94.9%</td>
+                            <td><span class="status excellent">Optimal</span></td>
+                        </tr>
+                        <tr>
+                            <td>RH - Salaires & Charges</td>
+                            <td>28M DA</td>
+                            <td>27.8M DA</td>
+                            <td style="color: #059669;">-0.2M DA</td>
+                            <td>99.3%</td>
+                            <td><span class="status good">Conforme</span></td>
+                        </tr>
+                        <tr>
+                            <td>Commerce - Marketing</td>
+                            <td>12M DA</td>
+                            <td>11.2M DA</td>
+                            <td style="color: #059669;">-0.8M DA</td>
+                            <td>93.3%</td>
+                            <td><span class="status excellent">Optimal</span></td>
+                        </tr>
+                        <tr>
+                            <td>Logistique - Transport</td>
+                            <td>8M DA</td>
+                            <td>7.4M DA</td>
+                            <td style="color: #059669;">-0.6M DA</td>
+                            <td>92.5%</td>
+                            <td><span class="status excellent">Optimal</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Graphiques -->
+            <div class="chart-container">
+                <h3>Répartition des Charges par Nature</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartCharges"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Évolution Mensuelle du Résultat</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartResultat"></canvas>
+                </div>
+            </div>
+
+            <!-- Comptabilité Budgétaire -->
+            <h2 class="section-title">Comptabilité Budgétaire</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Budget Global Annuel</h4>
+                    <div class="info-row">
+                        <span class="info-label">Budget total</span>
+                        <span class="info-value">1,740M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Consommé (9 mois)</span>
+                        <span class="info-value">1,305M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Taux consommation</span>
+                        <span class="info-value">75%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Restant</span>
+                        <span class="info-value">435M DA</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Projection Fin d'Année</h4>
+                    <div class="info-row">
+                        <span class="info-label">Consommation projetée</span>
+                        <span class="info-value">1,680M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Écart vs budget</span>
+                        <span class="info-value" style="color: #059669;">-60M DA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Taux final estimé</span>
+                        <span class="info-value">96.6%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" style="color: #059669;">Sous contrôle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Référentiel -->
+            <div class="reference-section">
+                <h3>Référentiel - Règles Comptables</h3>
+                <div class="reference-item">
+                    <h4>Principes Comptables</h4>
+                    <p>Application stricte des normes SCF (Système Comptable Financier). Principe de prudence, continuité d'exploitation et permanence des méthodes.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Clôture Mensuelle</h4>
+                    <p>Deadline : J+5 après fin de mois. Validation DAF obligatoire avant diffusion.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Contrôle Interne</h4>
+                    <p>Double validation pour montants > 5M DA. Rapprochement bancaire hebdomadaire obligatoire.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Ratios & KPI -->
+    <div class="page" id="ratios">
+        <nav>
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBvbHlnb24gcG9pbnRzPSI1MCw1IDE4LDI1IDE4LDc1IDUwLDk1IDgyLDc1IDgyLDI1IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIzNSIgeT0iNTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjI1IiBmaWxsPSJ3aGl0ZSIvPgogIDxyZWN0IHg9IjQ2IiB5PSI0NSIgd2lkdGg9IjgiIGhlaWdodD0iMzUiIGZpbGw9IndoaXRlIi8+CiAgPHJlY3QgeD0iNTciIHk9IjM1IiB3aWR0aD0iOCIgaGVpZ2h0PSI0NSIgZmlsbD0id2hpdGUiLz4KICA8cGF0aCBkPSJNMzAgNjAgTDQwIDQ1IEw1MCA1NSBMNjUgMzUiIHN0cm9rZT0iI2RiZWFmZSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjYwLDM1IDY1LDQwIDcwLDM1IiBmaWxsPSIjZGJlYWZlIi8+Cjwvc3ZnPg==" alt="ManagerTec">
+                <span class="logo-text">ManagerTec</span>
+            </div>
+            <ul>
+                <li><a href="#" onclick="alert('Retour à l\'accueil')">Accueil</a></li>
+                <li><a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a></li>
+                <li><a href="#" onclick="alert('Déconnexion')">Déconnexion</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="showPage('financeDashboard')">Finance / DAF</a>
+                <span>/</span>
+                <span>Ratios Financiers & KPIs</span>
+            </div>
+
+            <div class="detail-header">
+                <h1>Ratios Financiers & KPIs</h1>
+                <p>Tableau de bord des indicateurs financiers clés et santé globale</p>
+            </div>
+
+            <!-- Radar de Santé Financière -->
+            <div class="chart-container">
+                <h3>Radar de Santé Financière Globale</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartRadar"></canvas>
+                </div>
+            </div>
+ <!-- Ratios de Liquidité -->
+            <h2 class="section-title">Ratios de Liquidité</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Ratio de Liquidité Générale</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">Actif CT / Passif CT</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">1.8</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Norme</span>
+                        <span class="info-value">&gt; 1.5</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" style="color:#059669;">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Ratio de Liquidité Réduite</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">(ACT - Stock) / PCT</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">1.3</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Norme</span>
+                        <span class="info-value">&gt; 1.0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" style="color:#059669;">Bon</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Ratio de Liquidité Immédiate</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">Disponibilités / PCT</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">0.8</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Norme</span>
+                        <span class="info-value">&gt; 0.5</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" style="color:#059669;">Très bon</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ratios de Rentabilité -->
+            <h2 class="section-title">Ratios de Rentabilité</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Rentabilité Nette (ROE)</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">Résultat Net / CP</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">15.3%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Objectif</span>
+                        <span class="info-value">&gt; 12%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution N-1</span>
+                        <span class="info-value" style="color:#059669;">+1.8 points</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Rentabilité Économique (ROA)</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">EBIT / Actif Total</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">12.8%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Objectif</span>
+                        <span class="info-value">&gt; 10%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution N-1</span>
+                        <span class="info-value" style="color:#059669;">+2.1 points</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Marge Nette</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">Résultat Net / CA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">15.4%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Objectif</span>
+                        <span class="info-value">&gt; 12%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution N-1</span>
+                        <span class="info-value" style="color:#059669;">+1.2 points</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Marge Opérationnelle</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">EBIT / CA</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">18.7%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Objectif</span>
+                        <span class="info-value">&gt; 15%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Évolution N-1</span>
+                        <span class="info-value" style="color:#059669;">+2.3 points</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ratios de Solvabilité -->
+            <h2 class="section-title">Ratios de Solvabilité</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Ratio d'Endettement</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">Dettes Totales / CP</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">0.65</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Norme</span>
+                        <span class="info-value">&lt; 1.0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" style="color:#059669;">Sain</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Ratio d'Autonomie Financière</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">CP / Total Passif</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">0.61</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Norme</span>
+                        <span class="info-value">&gt; 0.50</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" style="color:#059669;">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Capacité de Remboursement</h4>
+                    <div class="info-row">
+                        <span class="info-label">Formule</span>
+                        <span class="info-value">Dette Nette / CAF</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur actuelle</span>
+                        <span class="info-value">3.2 ans</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Norme</span>
+                        <span class="info-value">&lt; 5 ans</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" style="color:#059669;">Très bon</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphiques d'Évolution -->
+            <div class="chart-container">
+                <h3>Évolution des Ratios de Rentabilité (12 derniers mois)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chartEvolutionRatios"></canvas>
+                </div>
+            </div>
+
+            <!-- Alertes IA sur les Ratios -->
+            <div class="alert-section">
+                <h2>Alertes Automatiques sur les Ratios</h2>
+                <div class="alert-item info">
+                    <div class="alert-icon">✓</div>
+                    <div class="alert-content">
+                        <h4>Tous les ratios dans les normes</h4>
+                        <p>Aucune alerte critique détectée. La santé financière de l'entreprise est excellente.</p>
+                    </div>
+                </div>
+                <div class="alert-item warning">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h4>Délai de paiement clients légèrement élevé</h4>
+                        <p>32 jours vs objectif de 30 jours. Recommandation: intensifier les relances.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Référentiel -->
+            <div class="reference-section">
+                <h3>Référentiel - Normes et Seuils d'Alerte</h3>
+                <div class="reference-item">
+                    <h4>Seuils Critiques</h4>
+                    <p>Liquidité < 1.2 : Alerte critique. Endettement > 1.0 : Plan de désendettement obligatoire. Rentabilité < 12% : Audit performance.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Objectifs Stratégiques</h4>
+                    <p>ROE cible : 15%. Marge nette cible : 15%. Autonomie financière > 60%. Ratio liquidité > 1.5.</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Fréquence de Suivi</h4>
+                    <p>Ratios critiques : suivi hebdomadaire. Ratios de performance : suivi mensuel. Rapport complet : trimestriel.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        let charts = {};
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Initialize charts when pages are shown
+            setTimeout(() => {
+                if (pageId === 'couts') initChartsCouts();
+                if (pageId === 'tresorerie') initChartsTresorerie();
+                if (pageId === 'investissements') initChartsInvestissements();
+                if (pageId === 'comptabilite') initChartsComptabilite();
+                if (pageId === 'ratios') initChartsRatios();
+            }, 100);
+        }
+
+        // Simulation Réduction Coûts
+        function simulerReduction() {
+            const couts = {
+                'Achats': 45,
+                'Production': 52,
+                'RH': 28,
+                'Commerce': 20
+            };
+            
+            const service = document.getElementById('serviceReduc').value;
+            const pctReduc = parseFloat(document.getElementById('pctReduc').value);
+            const duree = parseInt(document.getElementById('dureeReduc').value);
+            
+            const coutService = couts[service];
+            const econMens = (coutService * pctReduc / 100).toFixed(2);
+            const econAnn = (econMens * 12).toFixed(2);
+            const impactRent = (econAnn / 280 * 100).toFixed(2);
+            const nouveauxCouts = (145 - econMens).toFixed(1);
+            
+            document.getElementById('econMens').textContent = econMens + 'M DA';
+            document.getElementById('econAnn').textContent = econAnn + 'M DA';
+            document.getElementById('impactRent').textContent = '+' + impactRent + '%';
+            document.getElementById('nouveauxCouts').textContent = nouveauxCouts + 'M DA/mois';
+            
+            document.getElementById('resultReduc').classList.add('active');
+        }
+
+        // Simulation Trésorerie
+        function simulerTresorerie() {
+            const decaiss = parseFloat(document.getElementById('decaissSimul').value);
+            const encaiss = parseFloat(document.getElementById('encaissSimul').value);
+            
+            const tresoActuelle = 120;
+            const tresoProj = tresoActuelle - decaiss + encaiss;
+            const variation = tresoProj - tresoActuelle;
+            
+            let statut = 'Critique';
+            let statutColor = '#dc2626';
+            if (tresoProj >= 150) {
+                statut = 'Excellent';
+                statutColor = '#059669';
+            } else if (tresoProj >= 120) {
+                statut = 'Bon';
+                statutColor = '#059669';
+            } else if (tresoProj >= 100) {
+                statut = 'Acceptable';
+                statutColor = '#f59e0b';
+            }
+            
+            document.getElementById('tresoProj').textContent = tresoProj.toFixed(1) + 'M DA';
+            document.getElementById('varTreso').textContent = (variation >= 0 ? '+' : '') + variation.toFixed(1) + 'M DA';
+            document.getElementById('varTreso').style.color = variation >= 0 ? '#059669' : '#dc2626';
+            document.getElementById('statutTreso').textContent = statut;
+            document.getElementById('statutTreso').style.color = statutColor;
+            
+            document.getElementById('resultTreso').classList.add('active');
+        }
+
+        // Calcul Investissement
+        function calculerInvestissement() {
+            const invest = parseFloat(document.getElementById('investInit').value);
+            const flux = parseFloat(document.getElementById('fluxAnn').value);
+            const duree = parseInt(document.getElementById('dureeProj').value);
+            const taux = parseFloat(document.getElementById('tauxActu').value) / 100;
+            
+            // Calcul VAN
+            let van = -invest;
+            for (let i = 1; i <= duree; i++) {
+                van += flux / Math.pow(1 + taux, i);
+            }
+            
+            // Calcul TRI (approximation)
+            let tri = 0;
+            for (let r = 0; r < 0.5; r += 0.001) {
+                let vanTest = -invest;
+                for (let i = 1; i <= duree; i++) {
+                    vanTest += flux / Math.pow(1 + r, i);
+                }
+                if (vanTest <= 0) {
+                    tri = r;
+                    break;
+                }
+            }
+            
+            // Calcul Payback
+            let cumul = 0;
+            let payback = 0;
+            for (let i = 1; i <= duree; i++) {
+                cumul += flux;
+                if (cumul >= invest) {
+                    payback = i - 1 + (invest - (cumul - flux)) / flux;
+                    break;
+                }
+            }
+            
+            // Recommandation
+            let reco = 'Projet non rentable';
+            if (van > 0 && tri * 100 > 12 && payback < 5) {
+                reco = 'Projet très attractif - Recommandé';
+            } else if (van > 0 && tri * 100 > 10) {
+                reco = 'Projet acceptable';
+            } else if (van > 0) {
+                reco = 'Projet rentable mais peu attractif';
+            }
+            
+            document.getElementById('vanResult').textContent = (van >= 0 ? '+' : '') + van.toFixed(2) + 'M DA';
+            document.getElementById('vanResult').style.color = van >= 0 ? '#059669' : '#dc2626';
+            document.getElementById('triResult').textContent = (tri * 100).toFixed(2) + '%';
+            document.getElementById('triResult').style.color = tri * 100 >= 12 ? '#059669' : '#dc2626';
+            document.getElementById('paybackResult').textContent = payback.toFixed(1) + ' ans';
+            document.getElementById('paybackResult').style.color = payback < 5 ? '#059669' : '#dc2626';
+            document.getElementById('recoInvest').textContent = reco;
+            
+            document.getElementById('resultInvest').classList.add('active');
+        }
+
+        // Show project detail
+        function showProjetDetail(projet) {
+            const details = {
+                'A': 'Projet A - Nouvelle ligne de production\nInvestissement: 85M DA\nVAN: +22.5M DA\nTRI: 14.2%\nPayback: 3.8 ans\n\nDescription: Installation d\'une nouvelle ligne de production automatisée pour augmenter la capacité de 30%.',
+                'B': 'Projet B - Extension entrepôt\nInvestissement: 45M DA\nVAN: +18.2M DA\nTRI: 18.5%\nPayback: 2.3 ans\n\nDescription: Construction d\'un nouvel entrepôt de 5000m² pour optimiser la logistique.',
+                'C': 'Projet C - Système informatique ERP\nInvestissement: 32M DA\nVAN: +8.5M DA\nTRI: 11.8%\nPayback: 4.2 ans\n\nDescription: Déploiement d\'un ERP intégré pour digitaliser tous les processus.',
+                'D': 'Projet D - Renouvellement flotte véhicules\nInvestissement: 28M DA\nVAN: +5.2M DA\nTRI: 9.5%\nPayback: 5.1 ans\n\nDescription: Remplacement de 25 véhicules de livraison par des modèles récents.',
+                'E': 'Projet E - Installation panneaux solaires\nInvestissement: 55M DA\nVAN: +15.8M DA\nTRI: 13.2%\nPayback: 4.5 ans\n\nDescription: Installation de 2MW de panneaux solaires pour réduire les coûts énergétiques de 40%.'
+            };
+            alert(details[projet]);
+        }
+
+        // Initialize Charts - Coûts
+        function initChartsCouts() {
+            const ctx = document.getElementById('chartCoutsServices');
+            if (ctx && !charts.coutsServices) {
+                charts.coutsServices = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Achats', 'Production', 'RH', 'Commerce'],
+                        datasets: [{
+                            data: [45, 52, 28, 20],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(168, 85, 247, 0.8)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize Charts - Trésorerie
+        function initChartsTresorerie() {
+            const ctx1 = document.getElementById('chartTresorerie');
+            if (ctx1 && !charts.tresorerie) {
+                charts.tresorerie = new Chart(ctx1, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+                        datasets: [{
+                            label: 'Trésorerie (M DA)',
+                            data: [115, 118, 112, 120, 125, 122, 128, 130, 120, 125, 135, 140],
+                            borderColor: 'rgb(30, 58, 138)',
+                            backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+
+            const ctx2 = document.getElementById('chartFlux');
+            if (ctx2 && !charts.flux) {
+                charts.flux = new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep'],
+                        datasets: [{
+                            label: 'Encaissements',
+                            data: [265, 270, 275, 280, 285, 278, 290, 285, 280],
+                            backgroundColor: 'rgba(34, 197, 94, 0.8)'
+                        }, {
+                            label: 'Décaissements',
+                            data: [262, 268, 275, 270, 272, 280, 275, 272, 275],
+                            backgroundColor: 'rgba(220, 38, 38, 0.8)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        // Initialize Charts - Investissements
+        function initChartsInvestissements() {
+            const ctx = document.getElementById('chartInvestissements');
+            if (ctx && !charts.investissements) {
+                charts.investissements = new Chart(ctx, {
+                    type: 'scatter',
+                    data: {
+                        datasets: [{
+                            label: 'Projet A',
+                            data: [{x: 14.2, y: 22.5}],
+                            backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                            pointRadius: 10
+                        }, {
+                            label: 'Projet B',
+                            data: [{x: 18.5, y: 18.2}],
+                            backgroundColor: 'rgba(34, 197, 94, 0.8)',
+                            pointRadius: 10
+                        }, {
+                            label: 'Projet C',
+                            data: [{x: 11.8, y: 8.5}],
+                            backgroundColor: 'rgba(251, 191, 36, 0.8)',
+                            pointRadius: 10
+                        }, {
+                            label: 'Projet D',
+                            data: [{x: 9.5, y: 5.2}],
+                            backgroundColor: 'rgba(168, 85, 247, 0.8)',
+                            pointRadius: 10
+                        }, {
+                            label: 'Projet E',
+                            data: [{x: 13.2, y: 15.8}],
+                            backgroundColor: 'rgba(236, 72, 153, 0.8)',
+                            pointRadius: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                title: { display: true, text: 'TRI (%)' }
+                            },
+                            y: {
+                                title: { display: true, text: 'VAN (M DA)' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize Charts - Comptabilité
+        function initChartsComptabilite() {
+            const ctx1 = document.getElementById('chartCharges');
+            if (ctx1 && !charts.charges) {
+                charts.charges = new Chart(ctx1, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Achats', 'Salaires', 'Charges sociales', 'Loyers', 'Énergie', 'Autres'],
+                        datasets: [{
+                            data: [95, 68, 28, 15, 12, 19],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(34, 197, 94, 0.8)',
+                                'rgba(251, 191, 36, 0.8)',
+                                'rgba(168, 85, 247, 0.8)',
+                                'rgba(236, 72, 153, 0.8)',
+                                'rgba(148, 163, 184, 0.8)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+
+            const ctx2 = document.getElementById('chartResultat');
+            if (ctx2 && !charts.resultat) {
+                charts.resultat = new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep'],
+                        datasets: [{
+                            label: 'Résultat Net (M DA)',
+                            data: [38, 40, 39, 42, 44, 41, 45, 43, 43],
+                            borderColor: 'rgb(34, 197, 94)',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        // Initialize Charts - Ratios
+        function initChartsRatios() {
+            const ctx1 = document.getElementById('chartRadar');
+            if (ctx1 && !charts.radar) {
+                charts.radar = new Chart(ctx1, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Liquidité', 'Rentabilité', 'Solvabilité', 'Croissance'],
+                        datasets: [{
+                            label: 'Santé Financière',
+                            data: [90, 87, 85, 82],
+                            backgroundColor: 'rgba(30, 58, 138, 0.2)',
+                            borderColor: 'rgb(30, 58, 138)',
+                            pointBackgroundColor: 'rgb(30, 58, 138)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctx2 = document.getElementById('chartEvolutionRatios');
+            if (ctx2 && !charts.evolutionRatios) {
+                charts.evolutionRatios = new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep'],
+                        datasets: [{
+                            label: 'ROE (%)',
+                            data: [13.5, 13.8, 14.2, 14.5, 14.8, 15.0, 15.1, 15.2, 15.3],
+                            borderColor: 'rgb(34, 197, 94)',
+                            tension: 0.4
+                        }, {
+                            label: 'Marge Nette (%)',
+                            data: [14.2, 14.4, 14.7, 15.0, 15.1, 15.2, 15.3, 15.3, 15.4],
+                            borderColor: 'rgb(59, 130, 246)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+    </script>
+                </body>
+                </html>
